@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freehaven building workbench</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #8fa3b0; color: #e8ecef; font: 13px system-ui, sans-serif; overflow: hidden; }
+  canvas { display: block; }
+  #side { position: fixed; top: 0; left: 0; bottom: 0; width: 300px; background: #1b1e22ee; padding: 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; overflow: auto; }
+  h1 { font-size: 15px; margin: 0; } p { margin: 0; opacity: 0.75; line-height: 1.4; }
+  select, button, textarea { background: #2a2e34; color: inherit; border: 1px solid #4b5159; border-radius: 6px; padding: 7px 9px; font: inherit; }
+  textarea { font: 12px ui-monospace, monospace; flex: 1; min-height: 260px; resize: none; }
+  button { cursor: pointer; } #row { display: flex; gap: 8px; } #row > * { flex: 1; } #said { min-height: 18px; }
+</style>
+<script type="importmap">{ "imports": { "three": "/vendor/three/build/three.module.js", "three/addons/": "/vendor/three/examples/jsm/" } }</script>
+</head>
+<body>
+<div id="side">
+  <h1>Building workbench</h1>
+  <p>Every building the giga map is made of. Change a recipe and save: this page and the running game remake their models at once.</p>
+  <select id="kind"></select>
+  <textarea id="recipe" spellcheck="false"></textarea>
+  <button id="save">Save and push to the game</button>
+  <div id="said"></div>
+  <div id="row"><button id="time">Night</button><button id="far">Far models</button></div>
+  <p>Drag to turn, scroll to zoom, right-drag to move.</p>
+</div>
+<script type="module" src="/src/homes/workbench.js"></script>
+</body>
+</html>

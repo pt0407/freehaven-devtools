@@ -1,0 +1,102 @@
+{
+ "note": "Every building outside New York City. Save this file and the running game remakes its models: no reload. Sizes in metres; [a, b] is a range each variant picks from; a number from 0 to 1 is how many of them have it.",
+ "siding": [[226, 222, 210], [206, 212, 214], [178, 190, 196], [148, 164, 172], [196, 190, 160], [214, 200, 164], [164, 176, 152], [122, 142, 134], [196, 176, 148], [150, 128, 108], [122, 60, 50], [92, 104, 116], [232, 226, 200], [168, 150, 134]],
+ "brick": [[142, 74, 58], [124, 62, 50], [160, 96, 74], [150, 112, 88], [176, 146, 120]],
+ "stucco": [[232, 220, 196], [224, 202, 168], [214, 182, 146], [238, 232, 220], [206, 168, 138], [222, 194, 178]],
+ "roofs": [[58, 58, 62], [84, 80, 76], [74, 60, 50], [96, 92, 90], [66, 72, 68], [110, 78, 62], [44, 46, 50], [122, 114, 104]],
+ "clay": [[168, 88, 58], [182, 104, 70], [150, 76, 52]],
+ "accents": [[38, 42, 48], [104, 32, 30], [34, 62, 50], [36, 52, 84], [196, 188, 168], [92, 60, 40], [150, 120, 52], [70, 84, 92]],
+ "kinds": {
+  "colonial": {"make": 5, "w": [10.6, 13.2], "d": [8.2, 9.4], "floors": 2, "plan": "hall", "roof": {"type": "gable", "pitch": [0.62, 0.8], "over": 0.35}, "wall": "clap", "window": [0.92, 1.5], "grid": 6, "shutters": 0.8, "porch": "portico", "chimney": 0.8, "garage": 0.55, "dormers": 0.25},
+  "brickhouse": {"make": 4, "w": [10.8, 13.4], "d": [8.4, 9.6], "floors": 2, "plan": "hall", "roof": {"type": "hip", "pitch": [0.5, 0.65], "over": 0.45}, "wall": "brick", "window": [0.95, 1.55], "grid": 4, "shutters": 0.6, "porch": "portico", "chimney": 0.9, "garage": 0.6},
+  "cape": {"make": 4, "w": [9.6, 11.4], "d": [8.0, 9.0], "floors": 1, "plan": "small", "roof": {"type": "gable", "pitch": [0.95, 1.12], "over": 0.25}, "wall": "clap", "window": [0.9, 1.4], "grid": 6, "shutters": 0.8, "porch": "step", "chimney": 0.8, "garage": 0.35, "dormers": 1},
+  "ranch": {"make": 5, "w": [14.5, 18.5], "d": [7.8, 8.8], "floors": 1, "plan": "ranch", "roof": {"type": "gable", "pitch": [0.3, 0.42], "over": 0.55}, "wall": "clap", "window": [1.35, 1.25], "grid": 2, "shutters": 0.4, "porch": "deep", "chimney": 0.5, "garage": 0.8, "skirt": 0.6},
+  "farmhouse": {"make": 4, "w": [9.8, 12.0], "d": [8.4, 9.6], "floors": 2, "plan": "hall", "roof": {"type": "gable", "pitch": [0.8, 1.0], "over": 0.4, "metal": 0.5}, "wall": "clap", "window": [0.88, 1.65], "grid": 2, "shutters": 0.3, "porch": "full", "chimney": 0.7, "garage": 0, "wing": 0.8},
+  "victorian": {"make": 3, "w": [8.6, 10.2], "d": [9.4, 11.0], "floors": 2, "plan": "side", "roof": {"type": "cross", "pitch": [1.0, 1.2], "over": 0.4}, "wall": "clap", "window": [0.85, 1.7], "grid": 2, "shutters": 0, "porch": "full", "chimney": 0.8, "garage": 0, "bay": 1, "trim": 1.6},
+  "craftsman": {"make": 4, "w": [9.0, 10.8], "d": [10.0, 11.6], "floors": 1, "plan": "small", "roof": {"type": "gable", "pitch": [0.42, 0.55], "over": 0.75, "front": 1}, "wall": "clap", "window": [1.0, 1.45], "grid": 3, "shutters": 0, "porch": "piers", "chimney": 0.8, "garage": 0.2, "dormers": 0.5},
+  "triple": {"make": 3, "w": [7.8, 8.8], "d": [13.0, 15.0], "floors": 3, "plan": "flat", "roof": {"type": "flat"}, "wall": "clap", "window": [0.9, 1.55], "grid": 2, "shutters": 0, "porch": "stacked", "chimney": 0.6, "garage": 0, "bay": 1, "trim": 1.5},
+  "stucco": {"make": 5, "w": [12.5, 16.5], "d": [9.0, 11.0], "floors": 1, "plan": "ranch", "roof": {"type": "hip", "pitch": [0.34, 0.42], "over": 0.6, "clay": 1}, "wall": "stucco", "window": [1.4, 1.35], "grid": 2, "shutters": 0, "porch": "arch", "chimney": 0.4, "garage": 0.9},
+  "stucco2": {"make": 4, "w": [11.5, 14.0], "d": [9.6, 11.4], "floors": 2, "plan": "hall", "roof": {"type": "hip", "pitch": [0.36, 0.44], "over": 0.55, "clay": 1}, "wall": "stucco", "window": [1.25, 1.45], "grid": 2, "shutters": 0.2, "porch": "arch", "chimney": 0.3, "garage": 0.9},
+  "cabin": {"make": 3, "w": [7.6, 9.6], "d": [6.8, 8.2], "floors": 1, "plan": "small", "roof": {"type": "gable", "pitch": [0.85, 1.05], "over": 0.6, "metal": 0.6}, "wall": "log", "window": [0.95, 1.2], "grid": 4, "shutters": 0, "porch": "full", "chimney": 1, "garage": 0, "stone": 1},
+  "trailer": {"make": 3, "w": [14.0, 17.0], "d": [4.2, 4.6], "floors": 1, "plan": "strip", "roof": {"type": "gable", "pitch": [0.12, 0.18], "over": 0.12, "metal": 1}, "wall": "seam", "window": [0.95, 1.0], "grid": 2, "shutters": 0.3, "porch": "deck", "chimney": 0, "garage": 0},
+  "barn": {"make": 3, "w": [11.0, 14.0], "d": [16.0, 22.0], "floors": 1, "high": 4.6, "plan": "open", "use": "barn", "roof": {"type": "gambrel", "pitch": [0.6, 0.6], "over": 0.4, "metal": 0.5}, "wall": "board", "window": [0.7, 0.8], "grid": 4, "porch": "none", "dye": [[122, 40, 34], [140, 52, 40], [150, 146, 136], [94, 78, 64]]},
+  "store": {"make": 6, "w": [7.0, 11.0], "d": [16.0, 20.0], "floors": [2, 3], "plan": "shop", "use": "shop", "roof": {"type": "flat"}, "wall": "brick", "window": [0.95, 1.75], "grid": 2, "shutters": 0, "porch": "none", "front": "shop", "party": 1},
+  "diner": {"make": 2, "w": [16.0, 19.0], "d": [8.5, 10.0], "floors": 1, "high": 3.5, "plan": "shop", "use": "diner", "roof": {"type": "flat"}, "wall": "seam", "window": [1.9, 1.5], "grid": 1, "porch": "none", "front": "diner", "lot": 1},
+  "gas": {"make": 2, "w": [13.0, 16.0], "d": [8.5, 10.0], "floors": 1, "high": 3.7, "plan": "shop", "use": "gas", "roof": {"type": "flat"}, "wall": "stucco", "window": [1.9, 2.0], "grid": 1, "porch": "none", "front": "shop", "lot": 1, "canopy": 1},
+  "burger": {"make": 3, "w": [12.0, 15.0], "d": [14.0, 17.0], "floors": 1, "high": 4.0, "plan": "shop", "use": "burger", "roof": {"type": "hip", "pitch": [0.5, 0.6], "over": 0.5}, "wall": "brick", "window": [1.9, 1.7], "grid": 1, "porch": "none", "front": "diner", "lot": 1},
+  "strip": {"make": 3, "w": [38.0, 52.0], "d": [15.0, 18.0], "floors": 1, "high": 4.8, "plan": "shops", "use": "shop", "roof": {"type": "flat"}, "wall": "stucco", "window": [2.0, 2.0], "grid": 1, "porch": "arcade", "front": "shop", "lot": 1},
+  "motel": {"make": 2, "w": [40.0, 52.0], "d": [8.0, 8.8], "floors": 2, "plan": "motel", "use": "motel", "roof": {"type": "hip", "pitch": [0.25, 0.3], "over": 0.5}, "wall": "stucco", "window": [1.7, 1.4], "grid": 2, "porch": "gallery", "front": "rooms", "lot": 1},
+  "church": {"make": 3, "w": [9.5, 11.5], "d": [18.0, 22.0], "floors": 1, "high": 5.6, "plan": "church", "use": "church", "roof": {"type": "gable", "pitch": [1.05, 1.25], "over": 0.3, "front": 1}, "wall": "clap", "window": [0.95, 3.2], "grid": 4, "porch": "step", "steeple": 1, "dye": [[236, 234, 226], [238, 236, 230]]},
+  "warehouse": {"make": 3, "w": [36.0, 56.0], "d": [24.0, 32.0], "floors": 1, "high": 8.0, "plan": "open", "use": "warehouse", "roof": {"type": "gable", "pitch": [0.12, 0.16], "over": 0.1, "metal": 1}, "wall": "seam", "window": [1.8, 0.9], "grid": 2, "porch": "none", "front": "docks", "lot": 1, "dye": [[170, 176, 180], [196, 190, 176], [120, 138, 150], [204, 206, 206]]},
+  "bigbox": {"make": 2, "w": [58.0, 70.0], "d": [40.0, 48.0], "floors": 1, "high": 8.2, "plan": "open", "use": "bigbox", "roof": {"type": "flat"}, "wall": "stucco", "window": [2.0, 2.0], "grid": 1, "porch": "none", "front": "bigbox", "lot": 2},
+  "brickranch": {"accents": [[30, 38, 34], [34, 52, 42], [26, 28, 32], [46, 70, 58], [92, 30, 28], [38, 50, 72], [84, 110, 112]], "make": 5, "w": [15.5, 20.5], "d": [8.2, 9.4], "floors": 1, "plan": "ranch", "roof": {"type": "hip", "pitch": [0.32, 0.42], "over": 0.6}, "wall": "brick", "window": [1.3, 1.3], "grid": 4, "shutters": 0.7, "porch": "deep", "chimney": 0.6, "garage": 0.55, "dye": [[134, 72, 54], [146, 84, 62], [120, 62, 50], [158, 104, 80], [172, 140, 112], [126, 86, 72]]},
+  "shotgun": {"accents": [[30, 38, 34], [34, 52, 42], [26, 28, 32], [46, 70, 58], [92, 30, 28], [38, 50, 72], [84, 110, 112]], "make": 5, "w": [4.3, 5.4], "d": [13.5, 17.5], "floors": 1, "plan": "shotgun", "roof": {"type": "gable", "pitch": [0.6, 0.75], "over": 0.4, "front": 1, "metal": 0.7}, "wall": "clap", "window": [0.85, 1.6], "grid": 2, "shutters": 0.35, "porch": "full", "chimney": 0.5, "garage": 0, "high": 3.05, "base": 0.65},
+  "rowhouse": {"accents": [[30, 38, 34], [34, 52, 42], [26, 28, 32], [46, 70, 58], [92, 30, 28], [38, 50, 72], [84, 110, 112]], "make": 5, "w": [6.4, 8.2], "d": [11.0, 13.5], "floors": 3, "plan": "flat", "roof": {"type": "flat"}, "wall": "brick", "window": [0.95, 1.75], "grid": 6, "shutters": 0.7, "porch": "stoop", "chimney": 0, "garage": 0, "high": 3.3, "base": 1.45, "party": 1, "cornice": 1, "dye": [[140, 74, 56], [152, 92, 70], [124, 64, 50], [168, 124, 100], [176, 152, 130]]},
+  "rowstucco": {"accents": [[30, 38, 34], [34, 52, 42], [26, 28, 32], [46, 70, 58], [92, 30, 28], [38, 50, 72], [84, 110, 112]], "make": 4, "w": [6.8, 9.4], "d": [11.0, 13.5], "floors": [2, 3], "plan": "flat", "roof": {"type": "flat"}, "wall": "stucco", "window": [1.0, 1.9], "grid": 6, "shutters": 0.85, "porch": "stoop", "chimney": 0, "garage": 0, "high": 3.4, "base": 1.45, "party": 1, "cornice": 1, "dye": [[214, 196, 160], [196, 160, 132], [226, 218, 198], [176, 186, 170], [206, 176, 150], [186, 194, 200], [220, 204, 176]]},
+  "antebellum": {"accents": [[30, 38, 34], [34, 52, 42], [26, 28, 32], [46, 70, 58], [92, 30, 28], [38, 50, 72], [84, 110, 112]], "make": 3, "w": [15.0, 18.5], "d": [10.5, 12.0], "floors": 2, "plan": "hall", "roof": {"type": "hip", "pitch": [0.36, 0.46], "over": 0.5, "metal": 0.4}, "wall": "clap", "window": [1.1, 2.0], "grid": 6, "shutters": 1, "porch": "columns", "chimney": 1, "garage": 0, "high": 3.7, "base": 0.8, "dye": [[236, 234, 226], [232, 230, 220], [226, 228, 226], [238, 232, 214]]},
+  "raised": {"accents": [[30, 38, 34], [34, 52, 42], [26, 28, 32], [46, 70, 58], [92, 30, 28], [38, 50, 72], [84, 110, 112]], "make": 4, "w": [10.0, 12.5], "d": [9.0, 10.5], "floors": 2, "plan": "hall", "roof": {"type": "hip", "pitch": [0.5, 0.62], "over": 0.5, "metal": 0.9}, "wall": "clap", "window": [1.0, 1.7], "grid": 2, "shutters": 0.5, "porch": "stacked", "chimney": 0.2, "garage": 0, "high": 2.95, "base": 1.9, "dye": [[206, 216, 214], [226, 220, 200], [182, 204, 206], [214, 198, 170], [236, 234, 226], [190, 206, 186]]},
+  "courthouse": {"accents": [[30, 38, 34], [34, 52, 42], [26, 28, 32], [46, 70, 58], [92, 30, 28], [38, 50, 72], [84, 110, 112]], "make": 3, "w": [20.5, 25.0], "d": [15.0, 18.0], "floors": 2, "plan": "court", "use": "courthouse", "roof": {"type": "hip", "pitch": [0.34, 0.42], "over": 0.55, "metal": 0.5}, "wall": "brick", "window": [1.15, 2.5], "grid": 4, "shutters": 0, "porch": "temple", "chimney": 0, "garage": 0, "high": 4.5, "base": 1.1, "cupola": 1, "dye": [[144, 72, 54], [156, 92, 70], [168, 130, 104]]},
+  "baptist": {"accents": [[30, 38, 34], [34, 52, 42], [26, 28, 32], [46, 70, 58], [92, 30, 28], [38, 50, 72], [84, 110, 112]], "make": 3, "w": [12.0, 14.5], "d": [21.0, 26.0], "floors": 1, "high": 6.0, "plan": "church", "use": "church", "roof": {"type": "gable", "pitch": [0.72, 0.85], "over": 0.35, "front": 1}, "wall": "brick", "window": [1.05, 3.4], "grid": 4, "porch": "temple", "steeple": 1, "base": 0.9, "dye": [[134, 72, 54], [146, 84, 62], [120, 62, 50], [158, 104, 80]]},
+  "alpine": {"make": 6, "w": [7.6, 11.0], "d": [13.0, 16.0], "floors": [2, 3], "plan": "shop", "use": "shop", "roof": {"type": "gable", "pitch": [0.85, 1.0], "over": 0.5, "front": 1}, "wall": "stucco", "window": [0.95, 1.35], "grid": 4, "shutters": 0.8, "porch": "none", "chimney": 0.4, "front": "shop", "timber": 1, "high": 3.1, "dye": [[238, 234, 222], [232, 224, 204], [240, 236, 228], [226, 208, 176], [214, 222, 214]], "accents": [[74, 50, 34], [60, 40, 28], [92, 62, 40], [50, 62, 44]]},
+  "cbs": {"accents": [[60, 132, 130], [44, 96, 92], [236, 232, 222], [196, 96, 72], [70, 112, 150], [110, 136, 92], [120, 72, 48]], "make": 5, "w": [13.0, 17.6], "d": [8.6, 10.4], "floors": 1, "plan": "ranch", "roof": {"type": "hip", "pitch": [0.26, 0.34], "over": 0.65}, "wall": "stucco", "window": [1.5, 1.2], "grid": 2, "shutters": 0.35, "porch": "deep", "chimney": 0, "garage": 0.75, "dye": [[238, 232, 214], [242, 222, 186], [232, 200, 176], [206, 224, 214], [240, 238, 230], [244, 232, 190], [212, 222, 232], [226, 208, 190]], "tiles": [[214, 210, 200], [198, 192, 180], [232, 230, 222], [168, 92, 62], [128, 120, 110], [186, 120, 84]]},
+  "conch": {"accents": [[46, 96, 84], [40, 74, 96], [52, 110, 120], [240, 238, 230], [150, 60, 48], [34, 52, 42]], "make": 4, "w": [7.2, 9.4], "d": [9.5, 12.4], "floors": 2, "plan": "hall", "roof": {"type": "gable", "pitch": [0.52, 0.66], "over": 0.5, "front": 1, "metal": 1}, "wall": "clap", "window": [0.95, 1.75], "grid": 2, "shutters": 1, "porch": "stacked", "chimney": 0, "garage": 0, "high": 3.1, "base": 0.75, "trim": 1.5, "dye": [[242, 240, 234], [240, 238, 230], [244, 232, 196], [240, 206, 196], [200, 224, 214], [206, 220, 234], [242, 240, 234], [238, 214, 170]], "tiles": [[186, 190, 190], [204, 206, 204], [150, 154, 154]]}
+ },
+ "mix": {
+  "suburb": {
+   "east": {"colonial": 5, "cape": 4, "ranch": 2, "brickhouse": 2, "victorian": 1},
+   "south": {"ranch": 5, "brickhouse": 4, "colonial": 2, "craftsman": 2},
+   "midwest": {"ranch": 4, "cape": 2, "colonial": 3, "craftsman": 3, "brickhouse": 3},
+   "west": {"craftsman": 4, "ranch": 5, "colonial": 1, "stucco": 2},
+   "sun": {"stucco": 6, "stucco2": 4, "ranch": 1},
+   "georgia": {"brickranch": 6, "brickhouse": 4, "ranch": 2, "colonial": 2, "craftsman": 1},
+   "lowcountry": {"raised": 4, "brickranch": 4, "ranch": 2, "colonial": 1, "craftsman": 1},
+   "highland": {"cabin": 3, "ranch": 3, "brickranch": 2, "craftsman": 2, "farmhouse": 1},
+   "florida": {"stucco": 4, "stucco2": 3, "cbs": 5},
+   "northflorida": {"brickranch": 3, "ranch": 3, "cbs": 2, "raised": 1.4, "craftsman": 1, "brickhouse": 1},
+   "keys": {"raised": 3, "conch": 4, "cbs": 2, "trailer": 0.4}
+  },
+  "inner": {
+   "east": {"triple": 6, "victorian": 3, "cape": 1},
+   "south": {"craftsman": 5, "victorian": 2, "ranch": 2},
+   "midwest": {"craftsman": 4, "victorian": 3, "triple": 2, "brickhouse": 2},
+   "west": {"craftsman": 6, "victorian": 3},
+   "sun": {"stucco": 4, "craftsman": 3, "ranch": 2},
+   "georgia": {"craftsman": 5, "victorian": 2, "shotgun": 1.7, "brickranch": 1.6, "brickhouse": 1, "antebellum": 0.3},
+   "lowcountry": {"victorian": 3, "craftsman": 3, "shotgun": 3, "raised": 2, "antebellum": 0.5},
+   "highland": {"craftsman": 4, "victorian": 2, "cabin": 2},
+   "florida": {"cbs": 4, "stucco": 3, "craftsman": 2, "conch": 0.4},
+   "northflorida": {"craftsman": 4, "shotgun": 1.5, "raised": 1.4, "victorian": 1.5, "cbs": 1.2, "antebellum": 0.3},
+   "keys": {"conch": 6, "shotgun": 2, "raised": 1}
+  },
+  "rural": {
+   "east": {"farmhouse": 6, "cape": 2, "colonial": 1},
+   "south": {"farmhouse": 4, "ranch": 3, "trailer": 3},
+   "midwest": {"farmhouse": 7, "ranch": 2},
+   "west": {"cabin": 5, "ranch": 3, "farmhouse": 2},
+   "sun": {"ranch": 3, "stucco": 2, "trailer": 4},
+   "georgia": {"farmhouse": 3, "brickranch": 4, "trailer": 3, "shotgun": 1.2, "antebellum": 0.4},
+   "lowcountry": {"raised": 2, "brickranch": 3, "trailer": 3, "farmhouse": 1, "shotgun": 1},
+   "highland": {"cabin": 4, "farmhouse": 2, "ranch": 2, "trailer": 2},
+   "florida": {"trailer": 4, "cbs": 3, "raised": 1, "ranch": 2, "farmhouse": 0.5},
+   "northflorida": {"trailer": 3, "brickranch": 3, "farmhouse": 2, "raised": 1.2, "ranch": 2},
+   "keys": {"raised": 3, "trailer": 2}
+  },
+  "strip": {
+   "east": {"gas": 2, "diner": 2, "strip": 3, "burger": 3, "motel": 1},
+   "south": {"gas": 3, "strip": 3, "burger": 4, "motel": 2, "church": 1},
+   "midwest": {"gas": 2, "diner": 2, "strip": 3, "burger": 3, "motel": 1},
+   "west": {"gas": 2, "strip": 3, "burger": 3, "motel": 2},
+   "sun": {"gas": 2, "strip": 4, "burger": 3, "motel": 2},
+   "florida": {"gas": 2, "strip": 4, "burger": 3, "motel": 3}
+  },
+  "ward": {
+   "east": {"rowhouse": 5, "rowstucco": 4, "victorian": 0.6}
+  },
+  "church": {
+   "east": {"church": 1},
+   "south": {"baptist": 3, "church": 2},
+   "highland": {"church": 3, "baptist": 1},
+   "florida": {"baptist": 2, "church": 1}
+  }
+ }
+}

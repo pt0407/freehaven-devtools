@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freehaven studio</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #33363a; color: #e6e9ed; font: 13px system-ui, sans-serif; overflow: hidden; }
+  canvas { display: block; }
+  #bar, #foot { position: fixed; left: 12px; right: 12px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  #bar { top: 12px; }
+  #foot { bottom: 12px; background: #1d1f22e0; border-radius: 8px; padding: 8px 12px; }
+  select, button { background: #1d1f22; color: inherit; border: 1px solid #55585e; border-radius: 6px; padding: 6px 10px; font: inherit; }
+  button[aria-pressed=true] { background: #e6b325; color: #17181b; border-color: #e6b325; }
+  #time { flex: 1; min-width: 200px; accent-color: #e6b325; }
+  #marks { position: absolute; }
+  #fit { font-variant-numeric: tabular-nums; opacity: 0.85; min-width: 34ch; }
+</style>
+<script type="importmap">{ "imports": { "three": "/vendor/three/build/three.module.js", "three/addons/": "/vendor/three/examples/jsm/" } }</script>
+</head>
+<body>
+<div id="bar">
+  <select id="who" aria-label="Person"></select>
+  <select id="act" aria-label="Act"></select>
+  <select id="item" aria-label="Item"></select>
+  <button id="walk" aria-pressed="false">Walking</button>
+  <button id="sit" aria-pressed="false">Sitting</button>
+  <span style="flex:1"></span>
+  <button data-view="front">Front</button><button data-view="side">Side</button><button data-view="face">Face</button><button data-view="hands">Hands</button><button data-view="item">Item</button><button data-view="shoulder">Shoulder</button>
+</div>
+<div id="foot">
+  <button id="play" aria-pressed="true">Play</button>
+  <button id="slow" aria-pressed="false">Slow</button>
+  <input id="time" type="range" min="0" max="1000" value="0" aria-label="Time">
+  <span id="clock">0.0 s</span>
+  <span id="fit"></span>
+</div>
+<script type="module" src="/src/studio.js"></script>
+</body>
+</html>

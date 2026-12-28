@@ -1,0 +1,2059 @@
+{
+ "sets": [
+  "anthurium_botany_01",
+  "calathea_orbifolia_01",
+  "fern_02",
+  "shrub_02",
+  "periwinkle_plant",
+  "bananas",
+  "food_pears_asian_01",
+  "hamburger_buns",
+  "long_life_food",
+  "russian_food_cans_01",
+  "throw_pillows_01",
+  "wine_bottles_01",
+  "book_encyclopedia_set_01",
+  "compost_bags"
+ ],
+ "skip": [
+  "decorative_book_set_01"
+ ],
+ "materials": {
+  "herringbone_parquet": {
+   "tile": 3.4
+  },
+  "wood_floor": {
+   "tile": 1.7
+  },
+  "laminate_floor_02": {
+   "tile": 1.7
+  },
+  "marble_01": {
+   "tile": 1.5
+  },
+  "marble_tiles": {
+   "tile": 2
+  },
+  "granite_tile_03": {
+   "tile": 1.8
+  },
+  "terrazzo_tiles": {
+   "tile": 2
+  },
+  "dirty_carpet": {
+   "tile": 0.6
+  },
+  "painted_plaster_wall": {
+   "tile": 2
+  },
+  "white_plaster_02": {
+   "tile": 1
+  },
+  "ceiling_interior": {
+   "tile": 2
+  },
+  "interior_tiles": {
+   "tile": 1.9
+  },
+  "long_white_tiles": {
+   "tile": 1.27
+  },
+  "brown_leather": {
+   "tile": 0.4
+  },
+  "fabric_pattern_07": {
+   "tile": 0.4,
+   "noColor": true
+  },
+  "velour_velvet": {
+   "tile": 0.284
+  },
+  "concrete_floor_02": {
+   "tile": 2
+  },
+  "metal_plate": {
+   "tile": 0.5
+  },
+  "checkered_pavement_tiles": {
+   "tile": 2
+  },
+  "floor_tiles_06": {
+   "tile": 3
+  }
+ },
+ "recipes": [
+  {
+   "id": "planter_round",
+   "from": [
+    {
+     "shape": "lathe",
+     "args": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        0.46,
+        0
+       ],
+       [
+        0.5,
+        0.03
+       ],
+       [
+        0.66,
+        0.5
+       ],
+       [
+        0.67,
+        0.56
+       ],
+       [
+        0.655,
+        0.58
+       ],
+       [
+        0.6,
+        0.58
+       ],
+       [
+        0.585,
+        0.56
+       ],
+       [
+        0.57,
+        0.48
+       ]
+      ],
+      48
+     ],
+     "cloth": "terrazzo_tiles"
+    },
+    {
+     "shape": "lathe",
+     "args": [
+      [
+       [
+        0.58,
+        0.5
+       ],
+       [
+        0,
+        0.53
+       ]
+      ],
+      32
+     ],
+     "cloth": "dirty_carpet",
+     "dye": "#2b2019",
+     "rough": 1,
+     "res": 256
+    },
+    {
+     "use": "pachira_aquatica_01",
+     "piece": 3,
+     "at": [
+      [
+       0,
+       0.5,
+       0,
+       0.4,
+       1.05
+      ]
+     ]
+    },
+    {
+     "use": "calathea_orbifolia_01",
+     "piece": 0,
+     "at": [
+      [
+       0.344,
+       0.5,
+       0.106,
+       0.3,
+       0.72
+      ],
+      [
+       -0.106,
+       0.5,
+       0.344,
+       2.7,
+       0.88
+      ],
+      [
+       -0.344,
+       0.5,
+       -0.106,
+       5.1,
+       0.78
+      ],
+      [
+       0.106,
+       0.5,
+       -0.344,
+       7.5,
+       0.94
+      ]
+     ]
+    },
+    {
+     "use": "fern_02",
+     "piece": 0,
+     "at": [
+      [
+       0.261,
+       0.49,
+       0.329,
+       0.9,
+       0.53
+      ],
+      [
+       -0.232,
+       0.49,
+       0.35,
+       3.3,
+       0.64
+      ],
+      [
+       -0.405,
+       0.49,
+       -0.113,
+       5.7,
+       0.57
+      ],
+      [
+       -0.018,
+       0.49,
+       -0.42,
+       8.1,
+       0.69
+      ],
+      [
+       0.394,
+       0.49,
+       -0.147,
+       10.5,
+       0.61
+      ]
+     ]
+    },
+    {
+     "use": "anthurium_botany_01",
+     "piece": 3,
+     "at": [
+      [
+       0.017,
+       0.5,
+       0.239,
+       1.5,
+       0.68
+      ],
+      [
+       -0.216,
+       0.5,
+       -0.105,
+       3.9,
+       0.83
+      ],
+      [
+       0.199,
+       0.5,
+       -0.134,
+       6.3,
+       0.74
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "planter_long",
+   "from": [
+    {
+     "shape": "box",
+     "args": [
+      1.6,
+      0.5,
+      0.06,
+      0.008
+     ],
+     "cloth": "granite_tile_03",
+     "at": [
+      [
+       0,
+       0,
+       0.23
+      ],
+      [
+       0,
+       0,
+       -0.23
+      ]
+     ]
+    },
+    {
+     "shape": "box",
+     "args": [
+      0.06,
+      0.5,
+      0.4,
+      0.008
+     ],
+     "cloth": "granite_tile_03",
+     "at": [
+      [
+       0.77,
+       0,
+       0
+      ],
+      [
+       -0.77,
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "shape": "box",
+     "args": [
+      1.5,
+      0.42,
+      0.42,
+      0.004
+     ],
+     "cloth": "dirty_carpet",
+     "dye": "#2b2019",
+     "rough": 1,
+     "res": 256
+    },
+    {
+     "use": "calathea_orbifolia_01",
+     "piece": 0,
+     "at": [
+      [
+       -0.55,
+       0.42,
+       0,
+       0.2,
+       1.1
+      ],
+      [
+       0.1,
+       0.42,
+       0.02,
+       2.0,
+       1.15
+      ],
+      [
+       0.62,
+       0.42,
+       -0.02,
+       4.1,
+       1
+      ]
+     ]
+    },
+    {
+     "use": "fern_02",
+     "piece": 0,
+     "at": [
+      [
+       -0.25,
+       0.41,
+       0.06,
+       1.0,
+       0.72
+      ],
+      [
+       0.38,
+       0.41,
+       0.05,
+       3.0,
+       0.7
+      ]
+     ]
+    },
+    {
+     "use": "fern_02",
+     "piece": 1,
+     "at": [
+      [
+       -0.7,
+       0.41,
+       0.03,
+       2.0,
+       0.6
+      ],
+      [
+       0.68,
+       0.41,
+       0.08,
+       0.4,
+       0.6
+      ]
+     ]
+    },
+    {
+     "use": "anthurium_botany_01",
+     "piece": 1,
+     "at": [
+      [
+       -0.1,
+       0.42,
+       -0.05,
+       0.7,
+       0.95
+      ],
+      [
+       0.4,
+       0.42,
+       -0.08,
+       2.6,
+       0.9
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "planter_street",
+   "from": [
+    {
+     "use": "planter_box_02",
+     "piece": 0,
+     "at": [
+      [
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "use": "shrub_02",
+     "piece": 3,
+     "at": [
+      [
+       -0.32,
+       0.3,
+       0,
+       0.2,
+       0.62
+      ],
+      [
+       0.3,
+       0.3,
+       0,
+       2.3,
+       0.6
+      ]
+     ]
+    },
+    {
+     "use": "fern_02",
+     "piece": 2,
+     "at": [
+      [
+       0,
+       0.33,
+       0.03,
+       1.0,
+       0.75
+      ]
+     ]
+    },
+    {
+     "use": "periwinkle_plant",
+     "piece": 5,
+     "at": [
+      [
+       -0.15,
+       0.33,
+       0.08,
+       0.5,
+       0.8
+      ],
+      [
+       0.45,
+       0.33,
+       0.06,
+       1.9,
+       0.8
+      ],
+      [
+       -0.48,
+       0.33,
+       0.07,
+       3.3,
+       0.8
+      ],
+      [
+       0.18,
+       0.33,
+       -0.08,
+       4.4,
+       0.8
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pot_tree",
+   "from": [
+    {
+     "shape": "lathe",
+     "args": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        0.17279999999999998,
+        0
+       ],
+       [
+        0.1824,
+        0.015
+       ],
+       [
+        0.23279999999999998,
+        0.37
+       ],
+       [
+        0.24,
+        0.39
+       ],
+       [
+        0.24,
+        0.412
+       ],
+       [
+        0.2364,
+        0.42
+       ],
+       [
+        0.216,
+        0.42
+       ],
+       [
+        0.2124,
+        0.408
+       ],
+       [
+        0.20879999999999999,
+        0.35
+       ]
+      ],
+      40
+     ],
+     "cloth": "concrete_floor_02",
+     "dye": "#8d8a84"
+    },
+    {
+     "shape": "lathe",
+     "args": [
+      [
+       [
+        0.21,
+        0.35
+       ],
+       [
+        0,
+        0.37
+       ]
+      ],
+      28
+     ],
+     "cloth": "dirty_carpet",
+     "dye": "#2b2019",
+     "rough": 1,
+     "res": 256
+    },
+    {
+     "use": "pachira_aquatica_01",
+     "piece": 2,
+     "at": [
+      [
+       0,
+       0.35,
+       0,
+       0.8,
+       1.15
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pot_tree_tall",
+   "from": [
+    {
+     "shape": "lathe",
+     "args": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        0.19440000000000002,
+        0
+       ],
+       [
+        0.20520000000000002,
+        0.015
+       ],
+       [
+        0.2619,
+        0.45
+       ],
+       [
+        0.27,
+        0.47
+       ],
+       [
+        0.27,
+        0.492
+       ],
+       [
+        0.26595,
+        0.5
+       ],
+       [
+        0.24300000000000002,
+        0.5
+       ],
+       [
+        0.23895000000000002,
+        0.488
+       ],
+       [
+        0.23490000000000003,
+        0.43
+       ]
+      ],
+      40
+     ],
+     "cloth": "white_plaster_02",
+     "dye": "#e6e2da"
+    },
+    {
+     "shape": "lathe",
+     "args": [
+      [
+       [
+        0.235,
+        0.43
+       ],
+       [
+        0,
+        0.45
+       ]
+      ],
+      28
+     ],
+     "cloth": "dirty_carpet",
+     "dye": "#2b2019",
+     "rough": 1,
+     "res": 256
+    },
+    {
+     "use": "pachira_aquatica_01",
+     "piece": 3,
+     "at": [
+      [
+       0,
+       0.43,
+       0,
+       2.2,
+       1.05
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pot_leafy",
+   "from": [
+    {
+     "shape": "lathe",
+     "args": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        0.144,
+        0
+       ],
+       [
+        0.15200000000000002,
+        0.015
+       ],
+       [
+        0.194,
+        0.29000000000000004
+       ],
+       [
+        0.2,
+        0.31000000000000005
+       ],
+       [
+        0.2,
+        0.332
+       ],
+       [
+        0.197,
+        0.34
+       ],
+       [
+        0.18000000000000002,
+        0.34
+       ],
+       [
+        0.17700000000000002,
+        0.328
+       ],
+       [
+        0.17400000000000002,
+        0.27
+       ]
+      ],
+      40
+     ],
+     "cloth": "painted_plaster_wall",
+     "dye": "#3b4a4d",
+     "rough": 0.7
+    },
+    {
+     "shape": "lathe",
+     "args": [
+      [
+       [
+        0.17,
+        0.27
+       ],
+       [
+        0,
+        0.29
+       ]
+      ],
+      28
+     ],
+     "cloth": "dirty_carpet",
+     "dye": "#2b2019",
+     "rough": 1,
+     "res": 256
+    },
+    {
+     "use": "calathea_orbifolia_01",
+     "piece": 0,
+     "at": [
+      [
+       0,
+       0.28,
+       0,
+       0.5,
+       1.2
+      ]
+     ]
+    },
+    {
+     "use": "calathea_orbifolia_01",
+     "piece": 1,
+     "at": [
+      [
+       0.03,
+       0.28,
+       0.02,
+       2.6,
+       1.2
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pot_fern",
+   "from": [
+    {
+     "shape": "lathe",
+     "args": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        0.12240000000000001,
+        0
+       ],
+       [
+        0.1292,
+        0.015
+       ],
+       [
+        0.16490000000000002,
+        0.19
+       ],
+       [
+        0.17,
+        0.21
+       ],
+       [
+        0.17,
+        0.23199999999999998
+       ],
+       [
+        0.16745000000000002,
+        0.24
+       ],
+       [
+        0.15300000000000002,
+        0.24
+       ],
+       [
+        0.15045,
+        0.22799999999999998
+       ],
+       [
+        0.1479,
+        0.16999999999999998
+       ]
+      ],
+      36
+     ],
+     "cloth": "brown_leather",
+     "dye": "#9a5236"
+    },
+    {
+     "shape": "lathe",
+     "args": [
+      [
+       [
+        0.145,
+        0.17
+       ],
+       [
+        0,
+        0.19
+       ]
+      ],
+      28
+     ],
+     "cloth": "dirty_carpet",
+     "dye": "#2b2019",
+     "rough": 1,
+     "res": 256
+    },
+    {
+     "use": "fern_02",
+     "piece": 0,
+     "at": [
+      [
+       0,
+       0.18,
+       0,
+       0.2,
+       0.72
+      ]
+     ]
+    },
+    {
+     "use": "fern_02",
+     "piece": 1,
+     "at": [
+      [
+       0,
+       0.19,
+       0,
+       1.9,
+       0.6
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sofa_long",
+   "from": [
+    {
+     "use": "sofa_02",
+     "piece": 0,
+     "at": [
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     "stretch": [
+      {
+       "axis": "x",
+       "by": 0.55
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sofa_tan",
+   "from": [
+    {
+     "use": "sofa_02",
+     "piece": 0,
+     "at": [
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     "paint": {
+      ".": {
+       "dye": "#8a5530",
+       "plainOnly": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "sofa_grey",
+   "from": [
+    {
+     "use": "sofa_02",
+     "piece": 0,
+     "at": [
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     "stretch": [
+      {
+       "axis": "x",
+       "by": 0.3
+      }
+     ],
+     "paint": {
+      ".": {
+       "dye": "#7c8087",
+       "plainOnly": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "armchair_green",
+   "from": [
+    {
+     "use": "modern_arm_chair_01",
+     "piece": 0,
+     "at": [
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     "paint": {
+      ".": {
+       "dye": "#4a5c46",
+       "plainOnly": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "chair_plain",
+   "from": [
+    {
+     "use": "dining_chair_02",
+     "piece": 0,
+     "at": [
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     "paint": {
+      ".": {
+       "dye": "#c8c8c8"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "bench_wood",
+   "from": [
+    {
+     "use": "modular_street_seating",
+     "piece": 0,
+     "at": [
+      [
+       0,
+       0,
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bench_hall",
+   "from": [
+    {
+     "shape": "box",
+     "args": [
+      1.7,
+      0.07,
+      0.48,
+      0.02
+     ],
+     "cloth": "brown_leather",
+     "at": [
+      [
+       0,
+       0.39,
+       0
+      ]
+     ]
+    },
+    {
+     "shape": "box",
+     "args": [
+      1.66,
+      0.035,
+      0.44,
+      0.004
+     ],
+     "cloth": "laminate_floor_02",
+     "at": [
+      [
+       0,
+       0.355,
+       0
+      ]
+     ]
+    },
+    {
+     "shape": "box",
+     "args": [
+      0.035,
+      0.36,
+      0.42,
+      0.005
+     ],
+     "plain": "#5c5e62",
+     "metal": 1,
+     "rough": 0.32,
+     "at": [
+      [
+       -0.68,
+       0,
+       0
+      ],
+      [
+       0.68,
+       0,
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "table_retail",
+   "from": [
+    {
+     "use": "wooden_table_02",
+     "piece": 0,
+     "at": [
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     "stretch": [
+      {
+       "axis": "x",
+       "by": 0.37
+      },
+      {
+       "axis": "z",
+       "by": 0.19
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "table_retail_long",
+   "from": [
+    {
+     "use": "wooden_table_02",
+     "piece": 0,
+     "at": [
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     "stretch": [
+      {
+       "axis": "z",
+       "by": 2.0
+      },
+      {
+       "axis": "x",
+       "by": 0.17
+      },
+      {
+       "axis": "y",
+       "by": 0.12
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "table_meeting",
+   "from": [
+    {
+     "use": "wooden_table_02",
+     "piece": 0,
+     "at": [
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     "stretch": [
+      {
+       "axis": "x",
+       "by": 1.87
+      },
+      {
+       "axis": "z",
+       "by": 0.39
+      },
+      {
+       "axis": "y",
+       "by": -0.05
+      }
+     ],
+     "paint": {
+      ".": {
+       "keep": 0.4,
+       "dye": "#5b3a26"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "table_cafe",
+   "from": [
+    {
+     "shape": "lathe",
+     "args": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        0.24,
+        0
+       ],
+       [
+        0.25,
+        0.008
+       ],
+       [
+        0.245,
+        0.016
+       ],
+       [
+        0.05,
+        0.03
+       ],
+       [
+        0.032,
+        0.05
+       ],
+       [
+        0.03,
+        0.4
+       ],
+       [
+        0.03,
+        0.69
+       ],
+       [
+        0.1,
+        0.705
+       ],
+       [
+        0.1,
+        0.715
+       ]
+      ],
+      32
+     ],
+     "plain": "#5f6165",
+     "metal": 1,
+     "rough": 0.3
+    },
+    {
+     "shape": "lathe",
+     "args": [
+      [
+       [
+        0,
+        0.715
+       ],
+       [
+        0.354,
+        0.715
+       ],
+       [
+        0.36,
+        0.721
+       ],
+       [
+        0.36,
+        0.734
+       ],
+       [
+        0.354,
+        0.74
+       ],
+       [
+        0,
+        0.74
+       ]
+      ],
+      48
+     ],
+     "cloth": "marble_01",
+     "tile": 0.9,
+     "dye": "#e4e1da",
+     "keep": 0.25
+    }
+   ]
+  },
+  {
+   "id": "table_bar",
+   "from": [
+    {
+     "shape": "lathe",
+     "args": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        0.24,
+        0
+       ],
+       [
+        0.25,
+        0.008
+       ],
+       [
+        0.245,
+        0.016
+       ],
+       [
+        0.05,
+        0.03
+       ],
+       [
+        0.032,
+        0.05
+       ],
+       [
+        0.03,
+        0.72
+       ],
+       [
+        0.03,
+        1.01
+       ],
+       [
+        0.1,
+        1.025
+       ],
+       [
+        0.1,
+        1.035
+       ]
+      ],
+      32
+     ],
+     "plain": "#5f6165",
+     "metal": 1,
+     "rough": 0.3
+    },
+    {
+     "shape": "lathe",
+     "args": [
+      [
+       [
+        0,
+        1.035
+       ],
+       [
+        0.324,
+        1.035
+       ],
+       [
+        0.33,
+        1.041
+       ],
+       [
+        0.33,
+        1.0539999999999998
+       ],
+       [
+        0.324,
+        1.0599999999999998
+       ],
+       [
+        0,
+        1.0599999999999998
+       ]
+      ],
+      48
+     ],
+     "cloth": "laminate_floor_02",
+     "dye": "#6a4128",
+     "keep": 0.4
+    }
+   ]
+  },
+  {
+   "id": "hydrant_ny",
+   "from": [
+    {
+     "use": "fire_hydrant",
+     "piece": 0,
+     "at": [
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     "paint": {
+      "cap|chain": {
+       "dye": "#aeb2b7"
+      },
+      ".": {
+       "dye": "#1b1c1f"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "hung_shirt",
+   "hung": true,
+   "from": [
+    {
+     "shape": "garment",
+     "args": [
+      "shirt",
+      2
+     ],
+     "cloth": "fabric_pattern_07",
+     "dye": "#d6d6d6",
+     "tile": 0.22,
+     "both": true
+    },
+    {
+     "shape": "hanger",
+     "plain": "#3a3b3e",
+     "metal": 1,
+     "rough": 0.35
+    }
+   ]
+  },
+  {
+   "id": "hung_tee",
+   "hung": true,
+   "from": [
+    {
+     "shape": "garment",
+     "args": [
+      "shirt",
+      3
+     ],
+     "cloth": "fabric_pattern_07",
+     "dye": "#d6d6d6",
+     "tile": 0.22,
+     "both": true
+    },
+    {
+     "shape": "hanger",
+     "plain": "#3a3b3e",
+     "metal": 1,
+     "rough": 0.35
+    }
+   ]
+  },
+  {
+   "id": "hung_jacket",
+   "hung": true,
+   "from": [
+    {
+     "shape": "garment",
+     "args": [
+      "jacket",
+      4
+     ],
+     "cloth": "fabric_pattern_07",
+     "dye": "#d6d6d6",
+     "tile": 0.22,
+     "both": true
+    },
+    {
+     "shape": "hanger",
+     "plain": "#3a3b3e",
+     "metal": 1,
+     "rough": 0.35
+    }
+   ]
+  },
+  {
+   "id": "hung_coat",
+   "hung": true,
+   "from": [
+    {
+     "shape": "garment",
+     "args": [
+      "coat",
+      6
+     ],
+     "cloth": "fabric_pattern_07",
+     "dye": "#d6d6d6",
+     "tile": 0.22,
+     "both": true
+    },
+    {
+     "shape": "hanger",
+     "plain": "#3a3b3e",
+     "metal": 1,
+     "rough": 0.35
+    }
+   ]
+  },
+  {
+   "id": "hung_dress",
+   "hung": true,
+   "from": [
+    {
+     "shape": "garment",
+     "args": [
+      "dress",
+      5
+     ],
+     "cloth": "fabric_pattern_07",
+     "dye": "#d6d6d6",
+     "tile": 0.22,
+     "both": true
+    },
+    {
+     "shape": "hanger",
+     "plain": "#3a3b3e",
+     "metal": 1,
+     "rough": 0.35
+    }
+   ]
+  },
+  {
+   "id": "folded_1",
+   "from": [
+    {
+     "shape": "folded",
+     "args": [
+      7
+     ],
+     "cloth": "fabric_pattern_07",
+     "dye": "#d6d6d6",
+     "tile": 0.22,
+     "both": true
+    }
+   ]
+  },
+  {
+   "id": "folded_2",
+   "from": [
+    {
+     "shape": "folded",
+     "args": [
+      14
+     ],
+     "cloth": "fabric_pattern_07",
+     "dye": "#d6d6d6",
+     "tile": 0.22,
+     "both": true
+    }
+   ]
+  },
+  {
+   "id": "rail",
+   "from": [
+    {
+     "shape": "lathe",
+     "args": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        0.0125,
+        0.0005
+       ],
+       [
+        0.0125,
+        1.5
+       ],
+       [
+        0,
+        1.505
+       ]
+      ],
+      16
+     ],
+     "at": [
+      [
+       -0.75,
+       0.02,
+       0
+      ],
+      [
+       0.75,
+       0.02,
+       0
+      ]
+     ],
+     "plain": "#8d9095",
+     "metal": 1,
+     "rough": 0.25
+    },
+    {
+     "shape": "lathe",
+     "args": [
+      [
+       [
+        0,
+        -0.8
+       ],
+       [
+        0.0125,
+        -0.799
+       ],
+       [
+        0.0125,
+        0.799
+       ],
+       [
+        0,
+        0.8
+       ]
+      ],
+      16
+     ],
+     "turn": [
+      "z",
+      1.5708
+     ],
+     "at": [
+      [
+       0,
+       1.5,
+       0
+      ]
+     ],
+     "plain": "#8d9095",
+     "metal": 1,
+     "rough": 0.25
+    },
+    {
+     "shape": "box",
+     "args": [
+      0.05,
+      0.03,
+      0.5,
+      0.006
+     ],
+     "at": [
+      [
+       -0.75,
+       0,
+       0
+      ],
+      [
+       0.75,
+       0,
+       0
+      ]
+     ],
+     "plain": "#8d9095",
+     "metal": 1,
+     "rough": 0.25
+    }
+   ]
+  },
+  {
+   "id": "dummy_navy",
+   "from": [
+    {
+     "shape": "dummy",
+     "pick": "skin",
+     "plain": "#e6e2da",
+     "rough": 0.28
+    },
+    {
+     "shape": "dummy",
+     "pick": "top",
+     "cloth": "fabric_pattern_07",
+     "dye": "#26324a",
+     "tile": 0.2
+    },
+    {
+     "shape": "dummy",
+     "pick": "legs",
+     "cloth": "fabric_pattern_07",
+     "dye": "#8c8578",
+     "tile": 0.14
+    },
+    {
+     "shape": "lathe",
+     "args": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        0.2,
+        0
+       ],
+       [
+        0.205,
+        0.006
+       ],
+       [
+        0.2,
+        0.012
+       ],
+       [
+        0,
+        0.014
+       ]
+      ],
+      40
+     ],
+     "plain": "#5f6165",
+     "metal": 1,
+     "rough": 0.3
+    }
+   ]
+  },
+  {
+   "id": "dummy_red",
+   "from": [
+    {
+     "shape": "dummy",
+     "pick": "skin",
+     "plain": "#e6e2da",
+     "rough": 0.28
+    },
+    {
+     "shape": "dummy",
+     "pick": "top",
+     "cloth": "fabric_pattern_07",
+     "dye": "#7a2f35",
+     "tile": 0.2
+    },
+    {
+     "shape": "dummy",
+     "pick": "legs",
+     "cloth": "fabric_pattern_07",
+     "dye": "#22252c",
+     "tile": 0.14
+    },
+    {
+     "shape": "lathe",
+     "args": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        0.2,
+        0
+       ],
+       [
+        0.205,
+        0.006
+       ],
+       [
+        0.2,
+        0.012
+       ],
+       [
+        0,
+        0.014
+       ]
+      ],
+      40
+     ],
+     "plain": "#5f6165",
+     "metal": 1,
+     "rough": 0.3
+    }
+   ]
+  },
+  {
+   "id": "dummy_sand",
+   "from": [
+    {
+     "shape": "dummy",
+     "pick": "skin",
+     "plain": "#e6e2da",
+     "rough": 0.28
+    },
+    {
+     "shape": "dummy",
+     "pick": "top",
+     "cloth": "fabric_pattern_07",
+     "dye": "#c9bfa8",
+     "tile": 0.2
+    },
+    {
+     "shape": "dummy",
+     "pick": "legs",
+     "cloth": "fabric_pattern_07",
+     "dye": "#3b4a63",
+     "tile": 0.14
+    },
+    {
+     "shape": "lathe",
+     "args": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        0.2,
+        0
+       ],
+       [
+        0.205,
+        0.006
+       ],
+       [
+        0.2,
+        0.012
+       ],
+       [
+        0,
+        0.014
+       ]
+      ],
+      40
+     ],
+     "plain": "#5f6165",
+     "metal": 1,
+     "rough": 0.3
+    }
+   ]
+  },
+  {
+   "id": "dummy_black",
+   "from": [
+    {
+     "shape": "dummy",
+     "pick": "skin",
+     "plain": "#e6e2da",
+     "rough": 0.28
+    },
+    {
+     "shape": "dummy",
+     "pick": "top",
+     "cloth": "fabric_pattern_07",
+     "dye": "#1d1e22",
+     "tile": 0.2
+    },
+    {
+     "shape": "dummy",
+     "pick": "legs",
+     "cloth": "fabric_pattern_07",
+     "dye": "#55604a",
+     "tile": 0.14
+    },
+    {
+     "shape": "lathe",
+     "args": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        0.2,
+        0
+       ],
+       [
+        0.205,
+        0.006
+       ],
+       [
+        0.2,
+        0.012
+       ],
+       [
+        0,
+        0.014
+       ]
+      ],
+      40
+     ],
+     "plain": "#5f6165",
+     "metal": 1,
+     "rough": 0.3
+    }
+   ]
+  },
+  {
+   "id": "shoe_white",
+   "from": [
+    {
+     "shape": "shoe",
+     "args": [
+      0
+     ],
+     "pick": "upper",
+     "cloth": "brown_leather",
+     "dye": "#e2e0da",
+     "tile": 0.18,
+     "rough": 0.8
+    },
+    {
+     "shape": "shoe",
+     "args": [
+      0
+     ],
+     "pick": "sole",
+     "plain": "#efeeea",
+     "rough": 0.75
+    },
+    {
+     "shape": "shoe",
+     "args": [
+      0
+     ],
+     "pick": "inside",
+     "plain": "#141315",
+     "rough": 0.95
+    },
+    {
+     "shape": "shoe",
+     "args": [
+      0
+     ],
+     "pick": "laces",
+     "plain": "#f4f4f1",
+     "rough": 0.8
+    }
+   ]
+  },
+  {
+   "id": "shoe_black",
+   "from": [
+    {
+     "shape": "shoe",
+     "args": [
+      0
+     ],
+     "pick": "upper",
+     "cloth": "brown_leather",
+     "dye": "#1c1d20",
+     "tile": 0.18,
+     "rough": 0.8
+    },
+    {
+     "shape": "shoe",
+     "args": [
+      0
+     ],
+     "pick": "sole",
+     "plain": "#e8e6e0",
+     "rough": 0.75
+    },
+    {
+     "shape": "shoe",
+     "args": [
+      0
+     ],
+     "pick": "inside",
+     "plain": "#141315",
+     "rough": 0.95
+    },
+    {
+     "shape": "shoe",
+     "args": [
+      0
+     ],
+     "pick": "laces",
+     "plain": "#dcd8cf",
+     "rough": 0.8
+    }
+   ]
+  },
+  {
+   "id": "shoe_tan",
+   "from": [
+    {
+     "shape": "shoe",
+     "args": [
+      0.02
+     ],
+     "pick": "upper",
+     "cloth": "brown_leather",
+     "dye": "#8a5a34",
+     "tile": 0.18,
+     "rough": 0.8
+    },
+    {
+     "shape": "shoe",
+     "args": [
+      0.02
+     ],
+     "pick": "sole",
+     "plain": "#3a2a1e",
+     "rough": 0.75
+    },
+    {
+     "shape": "shoe",
+     "args": [
+      0.02
+     ],
+     "pick": "inside",
+     "plain": "#141315",
+     "rough": 0.95
+    }
+   ]
+  },
+  {
+   "id": "shoe_boot",
+   "from": [
+    {
+     "shape": "shoe",
+     "args": [
+      0.09
+     ],
+     "pick": "upper",
+     "cloth": "brown_leather",
+     "dye": "#5b3a26",
+     "tile": 0.18,
+     "rough": 0.8
+    },
+    {
+     "shape": "shoe",
+     "args": [
+      0.09
+     ],
+     "pick": "sole",
+     "plain": "#1e1a18",
+     "rough": 0.75
+    },
+    {
+     "shape": "shoe",
+     "args": [
+      0.09
+     ],
+     "pick": "inside",
+     "plain": "#141315",
+     "rough": 0.95
+    },
+    {
+     "shape": "shoe",
+     "args": [
+      0.09
+     ],
+     "pick": "laces",
+     "plain": "#dcd8cf",
+     "rough": 0.8
+    }
+   ]
+  }
+ ],
+ "split": {
+  "pachira_aquatica_01": [
+   "_a$",
+   "_b$",
+   "_c$",
+   "_d$"
+  ],
+  "fire_hydrant": [
+   "^(?!.*aged)",
+   "aged"
+  ],
+  "metal_trash_can": [
+   "^(?!.*rust)",
+   "rust"
+  ],
+  "exterior_aircon_unit": [
+   "^(?!.*rusted)",
+   "rusted"
+  ],
+  "outdoor_table_chair_set_01": [
+   "chair_01",
+   "table",
+   "chair_02"
+  ],
+  "vintage_suitcase": [
+   "_01_",
+   "_02_"
+  ],
+  "tea_set_01": [
+   "teapot",
+   "cup_small_01",
+   "saucer_circular_03",
+   "plate_large_circular_03",
+   "sugar_cup",
+   "plate_large_square_01"
+  ],
+  "modular_street_seating": [
+   "^(crossbar|legs_[a-z]+|suspended_support_01|back_support_[rl]|arm_rest_0[12]|seat|seat_back)$"
+  ]
+ },
+ "scale": {
+  "steel_frame_shelves_01": 0.1,
+  "russian_food_cans_01": 1.85,
+  "round_wooden_table_01": 0.76,
+  "sweet_potato": 1.5
+ }
+}

@@ -1,0 +1,54 @@
+// A tri-oval speedway. Bends banked at 31 degrees, a front straight that bows out to
+// the grandstand, pits, garages and a lake inside. The track is a floor to drive on: the
+// way in from the street crosses it at a gate in the wall. `lap(s)` walks round it.
+import { K, rnd, rect } from './kit.js';
+import { stand, mast, nameboard } from './parts.js';
+import { stall } from './fit.js';
+
+import { HALF, R, MID, WIDE, GATE, LINE, lap, front, slopeOf, lean, out } from './track.js';
+
+export default function* speedway(k) {
+  const { site, far } = k, n = LINE.length, stepBy = far ? 4 : 1, tar = '#4a4b4e', at = (i, o, y) => { const p = LINE[((i % n) + n) % n]; return [p[0] + p[2] * o, y, p[1] + p[3] * o]; }, tilt = (i) => { const p = LINE[((i % n) + n) % n]; return lean(p[0], p[1]); }, gate = (i) => Math.abs((LINE[i % n][0] + LINE[(i + 1) % n][0]) / 2 - GATE) < 9 && LINE[i % n][1] > MID + R - 5;
+  k.grounds(); yield; let run = 0;
+  for (let i = 0; i < n; i += stepBy) {
+    const j = i + stepBy, a = tilt(i), b = tilt(j), X = WIDE * Math.cos(a), Z = WIDE * Math.cos(b), h = WIDE * Math.sin(a), g = WIDE * Math.sin(b), l = Math.hypot(at(j, X, 0)[0] - at(i, X, 0)[0], at(j, X, 0)[2] - at(i, X, 0)[2]), s = run; run += l; const nx = LINE[i % n][2], nz = LINE[i % n][3];
+    k.poly([at(i, 0, 0.1), at(j, 0, 0.1), at(j, Z, g + 0.1), at(i, X, h + 0.1)], tar, K.ASPHALT, [0, 1, 0], [[s, 0], [s + l, 0], [s + l, WIDE], [s, WIDE]]);
+    // the bank behind it, grass on the slope
+    k.poly([at(i, X + 0.6, h), at(j, Z + 0.6, g), at(j, Z + 0.6 + g * 1.7, 0), at(i, X + 0.6 + h * 1.7, 0)], '#5b7a3e', K.LAWN, [nx, 1, nz]); if (gate(i % n)) { if (!far) k.poly([at(i, X, h + 0.1), at(j, Z, g + 0.1), at(j, Z + 16, 0.1), at(i, X + 16, 0.1)], tar, K.ASPHALT, [nx, 4, nz]); continue; }
+    // the wall and the fence over it, leaning in at the top
+    k.poly([at(i, X, h), at(j, Z, g), at(j, Z, g + 1.2), at(i, X, h + 1.2)], '#e9ebe9', K.PLAIN, [-nx, 0, -nz]); k.poly([at(i, X + 0.6, h - 0.2), at(j, Z + 0.6, g - 0.2), at(j, Z + 0.6, g + 1.2), at(i, X + 0.6, h + 1.2)], '#c9ccc9', K.CONCRETE, [nx, 0, nz]); k.poly([at(i, X, h + 1.2), at(j, Z, g + 1.2), at(j, Z + 0.6, g + 1.2), at(i, X + 0.6, h + 1.2)], '#d9dcd9', K.PLAIN, [0, 1, 0]); if (far) continue;
+    k.quad(at(i, X - 0.02, h + 0.62), at(j, Z - 0.02, g + 0.62), at(j, Z - 0.02, g + 0.86), at(i, X - 0.02, h + 0.86), i % 2 ? '#c8262c' : '#20428a', K.PLAIN, [-nx, 0, -nz]);
+    k.rod(at(i, X + 0.3, h + 1.2), at(i, X + 0.3, h + 4.6), 0.07, '#9aa0a4', 5); k.rod(at(i, X + 0.3, h + 4.6), at(i, X - 0.8, h + 5.8), 0.06, '#9aa0a4', 5); for (const y of [1.7, 2.3, 2.9, 3.5, 4.1, 4.6]) k.rod(at(i, X + 0.3, h + y), at(j, Z + 0.3, g + y), 0.014, '#aeb4b8', 3); k.rod(at(i, X - 0.8, h + 5.8), at(j, Z - 0.8, g + 5.8), 0.014, '#aeb4b8', 3);
+    { const p = at(i, X, 0), q = at(j, Z, 0); k.wall([p[0], p[2]], [q[0], q[2]], Math.max(h, g) + 5); }
+    // lines: white along the wall, yellow along the foot
+    for (const [o0, o1, c] of [[0.1, 0.3, '#e8c02b'], [0.45, 0.65, '#e8c02b'], [WIDE - 0.7, WIDE - 0.5, '#eceeec']]) { const e = (q, t, o) => at(q, o * Math.cos(t), o * Math.sin(t) + 0.125); k.poly([e(i, a, o0), e(j, b, o0), e(j, b, o1), e(i, a, o1)], c, K.PLAIN, [0, 1, 0]); }
+    if (i % 40 === 39) yield;
+  }
+  k.floor(-HALF - R - 40, HALF + R + 40, MID - R - 40, front(0) + 40, (u, v) => { const o = out(u, v); if (o < -0.2 || o > 32) return null; const a = lean(u, v), X = WIDE * Math.cos(a), h = WIDE * Math.sin(a); if (o < X) return Math.max(0, o) * Math.tan(a) + 0.1; const run2 = v > MID && Math.abs(u - GATE) < 12 ? 16 : h * 1.7, y = h * (1 - (o - X) / Math.max(1, run2)); return y > 0.05 ? y : null; });
+  // the line where it starts, in squares, and the flagman's stand over the wall
+  { const y = lean(0, 200), f = front(0); if (!far) for (let i = 0; i < 28; i++) for (let j = 0; j < 3; j++) { const o = i / 28 * WIDE, e = (i + 1) / 28 * WIDE, P = (q, u) => [u, q * Math.sin(y) + 0.13, f + q * Math.cos(y)]; k.poly([P(o, (j - 1.5) * 0.5), P(o, (j - 0.5) * 0.5), P(e, (j - 0.5) * 0.5), P(e, (j - 1.5) * 0.5)], (i + j) % 2 ? '#f4f5f3' : '#17181a', K.PLAIN, [0, 1, 0]); } const X = WIDE * Math.cos(y), h = WIDE * Math.sin(y); k.box(0, f + X + 0.2, 2.6, 2, h + 4.4, h + 4.6, '#c9ccc9', K.METAL, { under: true }); for (const s of [-1, 1]) k.rod([s * 1.2, h + 1, f + X + 0.4], [s * 1.2, h + 6.8, f + X + 0.4], 0.07, '#9aa0a4', 5); k.box(0, f + X + 0.2, 3, 2.4, h + 6.8, h + 6.95, '#c8262c', K.PANEL, { under: true }); }
+  yield;
+  // ---- the grandstand: nine bays along the bow, two decks and a row of boxes under one roof ----
+  const seat = (r, a) => ['#c23a34', '#d9b03a', '#2f5f9a', '#d8dad6', '#6f7479'][Math.floor(rnd(r, a, 3) * 5)], bays = 9, L = 50; for (let q = 0; q < bays; q++) {
+    const u = (q - (bays - 1) / 2) * L, f = front(u) + 21.5, yaw = Math.PI - Math.atan(slopeOf(u)); k.at(u, f, yaw, () => { stand(k, L + 0.6, 24, { y0: 3.4, run: 0.84, rise: 0.46, seat: far ? '#8f8a84' : seat, aisles: 4, open: false, wall: '#c9c6bd' }); k.at(0, -13.5, 0, () => stand(k, L + 0.6, 26, { y0: 17.6, run: 0.82, rise: 0.56, seat: far ? '#8f8a84' : seat, aisles: 4, open: false, wall: '#c9c6bd' }), 0);
+      k.box(0, -13.2, L + 0.6, 0.5, 14.4, 18.8, q % 2 ? '#c8262c' : '#20428a', K.PANEL, { under: true }); k.box(0, -35.4, L + 0.6, 1, 0, 5, '#4f6572', K.GLASS); k.box(0, -37.8, L + 0.6, 5, 14, 14.6, '#d9dcda', K.PANEL, { under: true }); k.box(0, -35.6, L + 0.6, 1.2, 5, 33.4, q % 2 ? '#eef0ee' : '#dfe3e2', K.PANEL); if (!far) for (const x of [-20, -7, 7, 20]) { k.box(x, -36.4, 5, 0.3, 6, 13, '#54707e', K.GLASS); k.box(x, -36.4, 5, 0.3, 16, 31, '#54707e', K.GLASS); k.rod([x, 0, -40], [x, 14, -40], 0.3, '#eef0ee', 10, K.PANEL); k.post(x, -40, 0.4, 10); }
+      k.box(0, -31.5, L + 0.8, 9, 33.4, 39, '#5a7482', K.GLASS); k.box(0, -30, L + 1.2, 15, 39, 40, '#eef0ee', K.PANEL, { under: true }); k.solid(rect(0, -34, L, 4), 34); });
+    if (q % 3 === 2) yield;
+  }
+  k.at(0, front(0) + 21.5, 0, () => { for (const s of [-1, 1]) { k.box(s * 32, 34, 12, 14, 0, 46, '#20428a', K.PANEL); k.box(s * 32, 41.2, 7, 0.4, 3, 44, '#54707e', K.GLASS); } k.box(0, 41.4, 66, 1.4, 22, 31, '#c8262c', K.PANEL, { under: true }); k.letters(site.name, 0, 24, 42.15, 0, Math.min(5, 62 / site.name.length * 1.15), '#ffffff', { deep: 0.5, side: '#7a1418' }); });
+  yield;
+  // ---- inside: the pits, the garages, the tower of numbers, the lake ----
+  const pit = (u) => front(u) - 30; if (!far) { for (let u = -210; u < 210; u += 10) { const a = [u, pit(u) + 8], b = [u + 10, pit(u + 10) + 8], t = Math.atan2(b[1] - a[1], 10); k.bar(u + 5, (a[1] + b[1]) / 2, 10.1, 0.5, t, 0, 0.95, '#eceeec', K.CONCRETE); k.wall(a, b, 1); const c = [u, pit(u) - 6.4], d = [u + 10, pit(u + 10) - 6.4]; k.bar(u + 5, (c[1] + d[1]) / 2, 8.6, 0.35, t, 0, 0.8, (u / 10) % 2 ? '#c8262c' : '#eceeec', K.CONCRETE); k.wall([u + 0.7, c[1]], [u + 9.3, d[1]], 0.8); const y = pit(u + 5); for (const s of [-1, 1]) k.bar(u + 5 + s * 4.6, y - 3, 0.14, 5, t, 0.112, 0.118, '#eceeec', K.PLAIN); if (Math.abs(u) % 30 === 0) { k.item('tyres', u + 2, y - 8, 0); k.item('drums', u + 8, y - 8.4, 1); k.item('cart', u + 5, y - 9, 0.2); } if (Math.abs(u + 5) < 160 && rnd(u, 2) < 0.4) k.car(u + 5, y - 3, Math.PI / 2 - t); if (u % 60 === 0) k.item('flagpole', u, y - 12, 0); } }
+  yield;
+  for (let r = 0; r < 4; r++) { const v = 84 - r * 26, w = 210; k.box(-40, v, w, 13, 0, 4.6, '#e7e6df', K.SEAM, { roof: null }); for (const s of [-1, 1]) k.quad([-40 - w / 2 - 1, 4.5, v + s * 7.6], [-40 + w / 2 + 1, 4.5, v + s * 7.6], [-40 + w / 2 + 1, 6.8, v], [-40 - w / 2 - 1, 6.8, v], '#b0332c', K.SEAM, [0, 1, s]); for (const s of [-1, 1]) k.tri([-40 + s * w / 2, 4.5, v - 7], [-40 + s * w / 2, 4.5, v + 7], [-40 + s * w / 2, 6.8, v], '#e7e6df', K.SEAM, [s, 0, 0]); k.solid(rect(-40, v, w, 13), 6); if (!far) for (let q = 0; q < 26; q++) for (const s of [-1, 1]) { const u = -40 - w / 2 + 4 + q * 8.06; k.box(u, v + s * 6.52, 5.4, 0.1, 0, 3.6, (q + r) % 5 ? '#c9cecf' : '#3c4146', K.SEAM); if ((q + r * 3) % 9 === 0) k.item('tyres', u + 3.9, v + s * 7.6, 0); } if (!far) for (let q = 0; q < 5; q++) k.car(-140 + q * 47 + r * 6, v + 13, Math.PI / 2); }
+  { const v = front(0) - 66; k.box(30, v, 5, 5, 0, 52, '#1b1c1f', K.PANEL); k.solid(rect(30, v, 5, 5), 40); if (!far) for (let f = 0; f < 4; f++) k.at(30, v, f * Math.PI / 2, () => { k.sign('LAP', 0, 48, 2.54, 0, 4.4, 2.6, { ink: '#ffd45a', lit: 1.3, day: 0.7 }); ['24', '3', '88', '43', '9', '11', '48', '22', '5', '17', '99', '2', '14'].forEach((c, i) => k.sign(c, 0, 44.4 - i * 3.2, 2.54, 0, 4.2, 2.8, { ink: i < 3 ? '#ffd45a' : '#f4f6f6', lit: 1.3, day: 0.7 })); }); }
+  if (!far) { k.lay('DAYTONA', -70, front(0) - 13, 0, 9, '#f0f1ee', 0.13, 90); k.box(96, front(96) - 62, 26, 18, 0, 0.5, '#e9ebe9', K.PANEL, { roof: '#1b1c1f', roofKind: K.COURT }); k.deck(96, front(96) - 62, 26, 18, 0.5); k.at(96, front(96) - 71, 0, () => { k.box(0, 0, 26, 0.8, 0.5, 7.4, '#20428a', K.PANEL); k.sign('VICTORY LANE', 0, 4, 0.5, 0, 22, 2.4, { ink: '#ffd45a', lit: 1.2, day: 0.6 }); }); }
+  // where people camp for the week, and their way down to the water
+  if (!far) { for (let i = 0; i < 9; i++) for (let j = 0; j < 3; j++) for (const s of [-1, 1]) { if (rnd(i, j, s) < 0.18) continue; const u = s * (232 + i * 22), v = -118 + j * 34; if (Math.hypot(Math.max(0, Math.abs(u) - HALF), v - MID) > R - 34) continue; k.item('camper', u, v, s > 0 ? 0 : Math.PI, { few: 3 }); if (rnd(i, j, 5) < 0.5) k.item('kettlebbq', u + 5, v + 5, 0); if (rnd(i, j, 6) < 0.4) k.item('picnictable', u - 2, v + 6.4, 0); if (rnd(i, j, 7) < 0.3) k.item('flagpole', u + 7, v, 0); } for (const s of [-1, 1]) { k.item('jetty', s * 60, -204, 0); for (let q = 0; q < 5; q++) k.item('bench', s * (20 + q * 24), -146, Math.PI); } }
+  for (let q = 0; q < (far ? 8 : 16); q++) { const p = lap((q + 0.5) * n / (far ? 8 : 16)); mast(k, p[0] - p[2] * 26, p[1] - p[3] * 26, 34, { yaw: Math.atan2(p[2], p[3]), rows: 5, across: 9 }); }
+  if (far) return; yield;
+  // ---- the street side ----
+  const gz = k.d / 2 - 6; for (const s of [-1, 1]) { nameboard(k, s * 60, gz, site.name, { brick: '#20428a', sub: site.sub }); for (let q = 0; q < 6; q++) k.item('flagpole', s * (90 + q * 9), gz, 0); }
+  for (let q = -4; q <= 4; q++) if (q) stall(k, q * 24, front(q * 24) + 69, 0, ['CHECKERED DOGS', 'PIT STOP BBQ', 'RACE FAN GEAR', 'LEMONADE', '', 'HIGH BANK TACOS', 'SOFT DRINKS', 'FUNNEL CAKE', 'PROGRAMS'][q + 4], { L: 6, tables: 1, seed: q + 4 }); k.at(GATE, front(GATE) + 46, 0, () => { for (const s of [-1, 1]) { k.box(s * 7.4, 0, 1.4, 1.4, 0, 6.4, '#20428a', K.PANEL); k.solid(rect(s * 7.4, 0, 1.4, 1.4), 6); } k.box(0, 0, 16.4, 1.2, 6.4, 8.6, '#c8262c', K.PANEL, { under: true }); k.sign('TRACK CROSSING', 0, 6.7, 0.65, 0, 13, 1.5, { ink: '#ffffff', lit: 1 }); });
+  k.stroll([-230, gz], [-200, front(-200) + 66], [0, front(0) + 71], [200, front(200) + 66], [230, gz]); k.stroll([-150, 97], [70, 97], [70, 71], [-150, 71]);
+}

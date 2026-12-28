@@ -1,0 +1,31 @@
+{
+  "paint_colors": {
+    "red": "#8e1d22",
+    "blue": "#1d4f78",
+    "black": "#101215",
+    "white": "#d8d7d0",
+    "gray": "#4d5358",
+    "silver": "#a7acb1",
+    "yellow": "#c99222",
+    "green": "#234f35",
+    "orange": "#b6531e",
+    "purple": "#4b2a68"
+  },
+  "stripe_colors": {
+    "black": "#08090a",
+    "white": "#e8e5dc",
+    "red": "#9e1420",
+    "gold": "#c89b32"
+  },
+  "rim_colors": {
+    "stock": "#666b70",
+    "black": "#111214",
+    "chrome": "#b8c0c7",
+    "gold": "#b98d32",
+    "gunmetal": "#30353a"
+  },
+  "finishes": ["stock", "metallic", "matte", "satin", "flake", "camo"],
+  "spoilers": ["none", "lip", "wing"],
+  "stripes": ["none", "single", "double"],
+  "roof_accessories": ["none", "taxi_sign", "police_lightbar"]
+}

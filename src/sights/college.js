@@ -1,0 +1,46 @@
+// A college: halls round a lawn with old trees, a library with columns or a tower
+// at its head, dormitories behind. `style`: greek (Athens: white columns and an
+// iron arch), brick, gothic (grey stone and a tower) or spanish (white walls,
+// arcades and red tiles). Where the halls stand is worked out in plan.js.
+import { K, rect } from './kit.js';
+import { quad } from './plan.js';
+import { portico, sash, door, windows, dome, clock, roof, nameboard, chimney } from './parts.js';
+
+const LOOKS = {
+  greek: { wall: '#8f4a35', kind: K.BRICK, stone: '#ece8de', roof: '#5b5f62', roofKind: K.SEAM, order: 'ionic', head: 'hood' },
+  brick: { wall: '#96503a', kind: K.BRICK, stone: '#ded6c6', roof: '#54504c', roofKind: K.SHINGLE, order: 'tuscan', head: 'stone' },
+  gothic: { wall: '#a79d8b', kind: K.FIELD, stone: '#d3cab8', roof: '#5a4a42', roofKind: K.SHINGLE, order: 'tuscan', head: 'arch' },
+  spanish: { wall: '#ece4d2', kind: K.PAINT, stone: '#ddd0b4', roof: '#a65438', roofKind: K.CLAY, order: 'tuscan', head: 'arch' },
+};
+
+function hall(k, S, { w, d, h, name, seed, kind }) {
+  const r = rect(0, 0, w, d), v = d / 2, floors = Math.max(2, Math.round((h - 1) / 3.9)), n = Math.max(5, Math.round(w / 4.1) | 1), f = (h - 1.2) / floors, gable = seed % 3 === 1;
+  k.prism(r, 0, 1.2, S.stone, K.ASHLAR, { roof: null }); k.prism(r, 1.2, h, S.wall, S.kind, { roof: null }); k.solid(r, h); k.band(r, h - 0.7, h, 0.45, S.stone, K.STONE); if (!k.far) k.band(r, 1.1, 1.35, 0.12, S.stone, K.STONE);
+  roof(k, 0, 0, w, d, h, Math.min(7, d * 0.3), S.roof, { kind: S.roofKind, gable: gable ? S.wall : null, wall: S.kind, trim: S.stone, eave: S === LOOKS.spanish ? 1.2 : 0.7 }); if (S === LOOKS.gothic || seed % 2) for (const s of [-1, 1]) chimney(k, s * w * 0.32, 0, h + 1, h + Math.min(7, d * 0.3) + 1.8, S === LOOKS.spanish ? '#e6dcc6' : '#8a4632');
+  if (k.far) { for (const s of [-1, 1]) for (let i = 0; i < floors; i++) k.quad([-w / 2 + 1, 2.4 + i * f, s * (v + 0.05)], [w / 2 - 1, 2.4 + i * f, s * (v + 0.05)], [w / 2 - 1, 2.4 + i * f + f * 0.45, s * (v + 0.05)], [-w / 2 + 1, 2.4 + i * f + f * 0.45, s * (v + 0.05)], '#4c4c48', S.kind, [0, 0, s]); }
+  else for (let q = 0; q < 4; q++) { const L = q % 2 ? d : w, o = q % 2 ? w / 2 : d / 2, m = q % 2 ? Math.max(2, Math.round(d / 5)) : n, rows = Array.from({ length: floors }, (_, i) => [2.2 + i * f, Math.min(2.5, f * 0.62), 1.25, i ? { head: i === floors - 1 && S.head === 'arch' ? 'arch' : 'stone' } : { head: S.head }]); k.at(0, 0, q * Math.PI / 2, () => windows(k, 0, o, L - 2, m, rows, { use: 2, trade: 'office', stone: S.stone, bars: [2, q % 2 ? 2 : 3], lite: true }, (i, g) => q === 0 && Math.abs(i - (m - 1) / 2) < 0.6 && g === 0)); }
+  if (S === LOOKS.gothic) { for (const s of [-1, 1]) { k.box(s * 3.6, v + 0.6, 1, 1.4, 0, h + 1.6, S.stone, K.ASHLAR); } k.box(0, v + 0.4, 6.4, 0.9, 0, h + 2.4, S.wall, S.kind, { roof: S.stone }); if (!k.far) { k.at(0, v + 0.86, 0, () => { door(k, 0, 0, 0.3, 2.2, 3.2, { stone: S.stone, fan: false }); sash(k, 0, 0, 5.6, 2.6, Math.max(2, h - 9), { head: 'arch', use: 4, stone: S.stone, bars: [3, 4] }); }); } }
+  else if (S === LOOKS.spanish) { const W2 = w * 0.62; k.box(0, v + 4.6, W2, 0.9, 4.1, 5.3, S.wall, S.kind, { under: true }); k.quad([-W2 / 2 - 0.4, 5, v + 5.4], [W2 / 2 + 0.4, 5, v + 5.4], [W2 / 2 + 0.4, 6.5, v], [-W2 / 2 - 0.4, 6.5, v], S.roof, K.CLAY, [0, 1, 0.3]); const c = Math.round(W2 / 4) + 1; for (let i = 0; i < c; i++) { const x = (i / (c - 1) - 0.5) * (W2 - 0.8); k.box(x, v + 4.6, 0.8, 0.8, 0, 4.1, S.wall, S.kind); k.post(x, v + 4.6, 0.55, 4); if (!k.far && i < c - 1) { const g = (W2 - 0.8) / (c - 1), u = x + g / 2, a = g / 2 - 0.4; for (let j = 0; j < 8; j++) { const t0 = j / 8 * Math.PI, t1 = (j + 1) / 8 * Math.PI, p = (t) => [u - Math.cos(t) * a, 4.1 - a * 0.75 + Math.sin(t) * a * 0.75]; const [x0, y0] = p(t0), [x1, y1] = p(t1); k.quad([x0, y0, v + 5.02], [x1, y1, v + 5.02], [x1, 4.12, v + 5.02], [x0, 4.12, v + 5.02], S.wall, S.kind, [0, 0, 1]); } } } k.flat(rect(0, v + 2.5, W2, 5), 0.13, '#a86a4a', K.PAVERS); if (!k.far) door(k, 0, v, 0.13, 2.2, 3, { stone: S.stone }); }
+  else if (S === LOOKS.greek && kind !== 'dorm') { portico(k, 0, v, Math.min(17, w * 0.42), 4, 1.2, h - 3.6, { n: 4, r: 0.52, order: S.order, colour: S.stone, words: name, back: 5 }); if (!k.far) door(k, 0, v, 1.2, 2, 3, {}); }
+  else { portico(k, 0, v, 7, 2.8, 0.6, 4, { n: 4, r: 0.24, colour: S.stone, words: name, back: 1, wide: 0.8 }); if (!k.far) door(k, 0, v, 0.6, 1.9, 2.9, {}); }
+  if (!k.far && (S === LOOKS.gothic || S === LOOKS.spanish)) k.sign(name, 0, S === LOOKS.gothic ? 4.5 : 4.4, v + (S === LOOKS.gothic ? 0.9 : 5.08), 0, 5, 0.42, { ink: '#4a4136', lit: 0.3 });
+}
+const HEADS = {
+  // a library under a dome, its reading room open
+  dome(k, S, { w, d, h, name }) { const r = rect(0, 0, w, d), v = d / 2; k.prism(r, 0, 2, S.stone, K.ASHLAR, { roof: null }); k.prism(r, 2, h, S.wall, S.kind, { roof: '#8d8a82', roofKind: K.TAR }); k.solid(r, h); k.band(r, h - 1, h, 0.7, S.stone, K.STONE); dome(k, 0, -1, 8, h, { drum: 4.4, rise: 7, colour: S === LOOKS.spanish ? '#b0633f' : '#8f9a94', kind: K.SEAM, stone: S.stone, windows: 12 }); if (!k.far) for (let q = 0; q < 4; q++) { const L = q % 2 ? d : w; k.at(0, 0, q * Math.PI / 2, () => windows(k, 0, (q % 2 ? w : d) / 2, L - 3, q % 2 ? 4 : 9, [[3, 5, 1.7, { head: 'arch', bars: [2, 4] }]], { use: 3, trade: 'lobby', stone: S.stone }, (i) => q === 0 && Math.abs(i - 4) < 2)); } portico(k, 0, v, 20, 5, 2, h - 3.6, { n: 6, r: 0.62, order: 'corinthian', colour: S.stone, words: name, back: 8, seal: '#c9b98f' }); if (!k.far) { door(k, 0, v, 2, 2.4, 3.6, {}); } },
+  // a square tower with a clock and pinnacles
+  tower(k, S, { w, d, h, name, site }) { hall(k, S, { w, d, h, name, seed: 2, kind: 'dorm' }); const T = S === LOOKS.gothic ? 34 : 30, t = 7.4, z = -d / 2 + 1; k.box(0, z, t, t, 0, T, S.wall, S.kind, { roof: S.stone }); for (const y of [h + 3, T - 7, T - 1]) k.band(rect(0, z, t, t), y, y + 0.6, 0.35, S.stone, K.STONE); for (let q = 0; q < 4; q++) k.at(0, z, q * Math.PI / 2, () => { clock(k, 0, t / 2, T - 4, 1.7); sash(k, 0, t / 2, h + 4.4, 1.4, Math.max(2, T - h - 13), { head: 'arch', stone: S.stone, use: 3, trade: 'lobby', bars: [2, 5] }); }); for (const a of [-1, 1]) for (const b of [-1, 1]) { k.box(a * t * 0.46, z + b * t * 0.46, 1.4, 1.4, T - 10, T + 2, S.stone, K.ASHLAR); k.prism(rect(a * t * 0.46, z + b * t * 0.46, 1.5, 1.5), T + 2, T + 5, S.stone, K.STONE, { top: rect(a * t * 0.46, z + b * t * 0.46, 0.1, 0.1), roof: null }); } if (S === LOOKS.gothic) { for (let q = 0; q < 4; q++) k.at(0, z, q * Math.PI / 2, () => { for (let x = -2; x <= 2; x += 1.35) k.box(x, t / 2 - 0.2, 0.7, 0.5, T, T + 1, S.stone, K.STONE); }); } else k.prism(rect(0, z, t + 0.8, t + 0.8), T, T + 7, S.roof, S.roofKind, { top: rect(0, z, 0.3, 0.3), roof: null }); void site; },
+};
+
+export default function* college(k) {
+  const { site, far } = k, S = LOOKS[site.style || 'brick'], { halls } = quad(site); k.grounds(); yield;
+  for (const h of halls) { k.at(h.u, h.v, h.yaw, () => { if (h.kind === 'head') HEADS[site.head || 'dome'](k, S, { ...h, site }); else hall(k, S, h); }); yield; }
+  if (far) return; const v = k.d / 2 - 5;
+  // the way in from the street
+  if (site.arch) { const c = '#1d211f', y = 4.6; for (const x of [-1.5, 0, 1.5]) { k.lathe(x, v, [[0.34, 0], [0.34, 0.5], [0.2, 0.6], [0.14, 0.9], [0.12, 3.3], [0.24, 3.6]], 12, c, K.METAL); k.post(x, v, 0.3, 4); } for (const s of [-1, 1]) { for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI, b = (i + 1) / 10 * Math.PI, p = (t) => [s * 0.75 - Math.cos(t) * 0.75, 3.6 + Math.sin(t) * 0.7, v]; k.rod(p(a), p(b), 0.07, c, 6); } k.box(s * 3.2, v, 2, 1.1, 0, 1.5, S.wall, S.kind, { roof: S.stone }); k.solid(rect(s * 3.2, v, 2, 1.1), 1.5); k.item('lamppost', s * 4.8, v - 1, 0); } k.box(0, v, 3.7, 0.24, 4.35, y + 0.2, c, K.METAL); k.sign('WISDOM  JUSTICE  MODERATION', 0, 4.38, v + 0.13, 0, 3.4, 0.26, { ink: '#d9b25a' }); }
+  else for (const s of [-1, 1]) { k.box(s * 6.4, v, 1.8, 1.8, 0, 3.6, S.wall, S.kind, { roof: S.stone }); k.box(s * 6.4, v, 2.2, 2.2, 3.6, 3.9, S.stone, K.STONE); k.lathe(s * 6.4, v, [[0.5, 3.9], [0.6, 4.4], [0.1, 5]], 12, S.stone, K.STONE); k.solid(rect(s * 6.4, v, 1.8, 1.8), 3.6); k.item('ironfence', s * 8.8, v, 0); k.item('ironfence', s * 11.2, v, 0); }
+  for (const s of [-1, 1]) nameboard(k, s * 21, v, site.name, { sub: site.sub || '', brick: S.kind === K.BRICK ? S.wall : '#8d8676' });
+  // the lawn: a fountain or a statue, benches, lamps, bicycles, somebody's lunch
+  k.item(site.middle || 'fountain', 0, 0, 0); const L = k.d / 2 - 26; for (let z = -L * 0.72, i = 0; z < L; z += 13, i++) for (const s of [-1, 1]) if (Math.abs(z) > 6.5) k.item(i % 2 ? 'bench' : 'roadlamp', s * 4.4, z, -s * Math.PI / 2); for (const [i, h] of halls.entries()) { const f = [Math.sin(h.yaw), Math.cos(h.yaw)], r = [Math.cos(h.yaw), -Math.sin(h.yaw)], o = h.d / 2 + 4, x = h.w * 0.34; k.item('bikerack', h.u + f[0] * (o + 3) + r[0] * x, h.v + f[1] * (o + 3) + r[1] * x, h.yaw); k.item(['shrub', 'hedge', 'flowerbed'][i % 3], h.u + f[0] * (o - 2.6) - r[0] * x, h.v + f[1] * (o - 2.6) - r[1] * x, h.yaw); if (i % 3 === 0) k.item('picnictable', h.u + f[0] * (o + 5) - r[0] * x, h.v + f[1] * (o + 5) - r[1] * x, h.yaw + 0.3); }
+ 
+}
