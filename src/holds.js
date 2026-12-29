@@ -393,4 +393,12 @@ export function surrender(person, yaw, k, low = false) {
   }
 }
 
+// one arm straight up and out to the street, the way a cab is stopped; `t` rocks it
+export function hail(person, yaw, k, t = 0) {
+  if (k <= 0) return;
+  const body = frame(person, yaw), s0 = k * k * (3 - 2 * k), sway = Math.sin(t * 9) * 0.05;
+  setHand(person, 'R', body.point(local([0.3 + sway, -0.26, 0.58])), body.way(local([0.35 + sway * 2, -0.1, 1])), body.way(local([1, 0.1, -0.25])), body.way(local([0, -1, -0.4])), s0);
+  curl(person, 'R', OPEN, s0);
+}
+
 export { local, V };

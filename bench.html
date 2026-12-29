@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freehaven workbench: jobs</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #22252a; color: #e6e9ed; font: 13px system-ui, sans-serif; overflow: hidden; }
+  canvas { display: block; cursor: none; }
+  #bar { position: fixed; left: 50%; transform: translateX(-50%); bottom: 6px; display: flex; gap: 8px; z-index: 40; opacity: .85; }
+  select, button { background: #1d1f22; color: inherit; border: 1px solid #55585e; border-radius: 6px; padding: 4px 8px; font: inherit; }
+</style>
+<script type="importmap">{ "imports": { "three": "/vendor/three/build/three.module.js", "three/addons/": "/vendor/three/examples/jsm/" } }</script>
+</head>
+<body>
+<div id="bar"><select id="job" aria-label="Job"></select><button id="again">Start again</button></div>
+<script type="module" src="/src/work/page.js"></script>
+</body>
+</html>

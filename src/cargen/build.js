@@ -593,6 +593,7 @@ export function buildCar(id, m, { livery = null, far = false, lite = false } = {
   const wx = wallAt(z(g.cowl) - 0.5);
   const seatX = wx * 0.52;
   const seatZ = Math.min(z(g.cowl) - 1.0, door[0] + 0.28);
+  const helm = new Soup();                                 // the steering wheel, which turns by itself
   const wheelAt = [seatX, eye[1] - 0.02, Math.min(z(g.cowl) - 0.5, seatZ + 0.56)];   // within reach of the seat
   if (!far) {
     const rows = [];
@@ -618,7 +619,7 @@ export function buildCar(id, m, { livery = null, far = false, lite = false } = {
       box(D, wx * 2, 0.17, 0.42, LOOK.plastic, 0, eye[1] - 0.12, z(g.cowl) - 0.2, 0.07);
       box(D, m.pilotless ? 0.56 : 0.34, m.pilotless ? 0.22 : 0.14, 0.03, LOOK.gloss, 0, eye[1] - (m.pilotless ? 0 : 0.03), z(g.cowl) - 0.4, 0.01);
     }
-    if (!m.yoke && !m.pilotless) D.add(new THREE.TorusGeometry(0.17, 0.022, lite ? 4 : 8, lite ? 14 : 24), LOOK.leather, wheelAt, [-0.35, 0, 0]);
+    if (!m.yoke && !m.pilotless) helm.add(new THREE.TorusGeometry(0.17, 0.0195, 10, 44), LOOK.leather, wheelAt, [-0.35, 0, 0]);
     const seat = (x, zz, w = 0.5) => {
       const top = Math.min(eye[1] + 0.17, H - 0.19);
       box(D, w, 0.14, 0.5, LOOK.leather, x, floorY + 0.2, zz, 0.05);
@@ -661,7 +662,7 @@ export function buildCar(id, m, { livery = null, far = false, lite = false } = {
         for (const zz of [b0, bz, b1]) pipe([[-hi(zz)[0] + 0.05, hi(zz)[1] - 0.05, zz], [0, hi(zz)[1] - 0.045, zz], [hi(zz)[0] - 0.05, hi(zz)[1] - 0.05, zz]]);
       } else if (!m.classic) for (const x of [-seatX, seatX]) pipe([[x - 0.17, y - 0.42, bz], [x - 0.16, y - 0.02, bz], [x, y + 0.05, bz], [x + 0.16, y - 0.02, bz], [x + 0.17, y - 0.42, bz]]);
     }
-    if (!m.pod) cockpit(D, { pilotless: m.pilotless, seatX, seatZ, wheelAt, floorY, dashZ: z(g.cowl) - 0.2, dashY: eye[1] - 0.12, mirrorZ: z(g.header) - 0.02, H, lite });
+    if (!m.pod) cockpit(D, { helm: far ? D : helm, pilotless: m.pilotless, seatX, seatZ, wheelAt, floorY, dashZ: z(g.cowl) - 0.2, dashY: eye[1] - 0.12, mirrorZ: z(g.header) - 0.02, H, lite });
     // a shelf under the back window of a car with a boot
     if (!bed && !g.every && g.tail - g.rear > 0.05) {
       const a = cabin[0], b = Math.min(cabin[1], z(g.rear) - 0.04);
@@ -751,7 +752,7 @@ export function buildCar(id, m, { livery = null, far = false, lite = false } = {
   extras.taxi_sign = sign;
 
   // what a car with thrusters carries
-  const gear = m.rocket && rocketGear({ m, shape, soup: D, out, extras, extra, box, both, skin, patch, moulding, far, lite, front: F, back: B, seat: { x: -seatX, z: seatZ, floor: floorY, wheel: wheelAt }, cabin });
+  const gear = m.rocket && rocketGear({ m, shape, helm: far ? D : helm, soup: D, out, extras, extra, box, both, skin, patch, moulding, far, lite, front: F, back: B, seat: { x: -seatX, z: seatZ, floor: floorY, wheel: wheelAt }, cabin });
 
   // ---- wheels ----
   const trackX = W / 2 - m.tyre / 2 - (m.inset || 0.012);
@@ -778,6 +779,7 @@ export function buildCar(id, m, { livery = null, far = false, lite = false } = {
   const bend = warp(m, front, back, hasHood ? hood : null);
   for (const group of [...Object.values(out), ...Object.values(extras)]) for (const soup of Object.values(group)) bend(soup);
   bend(bay);
+  const wheelWas = [...wheelAt];
   const jets = gear?.fit(bend);
   const make = (soup, offset, part = 'detail') => (soup.empty ? null : soup.geometry(offset, part));
 
@@ -785,6 +787,7 @@ export function buildCar(id, m, { livery = null, far = false, lite = false } = {
     const all = bag().body;
     for (const p of PARTS) for (const k of ['body', ...LEAVES]) append(all[p], out[k][p]);
     append(all.detail, all.glass);
+    append(all.detail, helm);
     return { paint: make(all.paint, undefined, 'paint'), paint2: make(all.paint2, undefined, 'paint'), detail: make(all.detail) };
   }
 
@@ -851,7 +854,7 @@ export function buildCar(id, m, { livery = null, far = false, lite = false } = {
   const track = trackX * 2;
   for (const set of Object.values(extras)) for (const [key, soup] of Object.entries(set)) set[key] = make(soup, undefined, key);
   return {
-    id, closed, body, leaves, seats, wheels, extras, wheel: rolling.geometry(), driver: driver(LOOK.shirt),
+    id, closed, body, leaves, seats, wheels, extras, wheel: rolling.geometry(), driver: driver(LOOK.shirt), helm: make(helm, wheelWas),
     jets, scissor: !!m.scissor, slides: m.slides && rearDoor ? rearDoor[0] - rearDoor[1] : 0, parting: m.pod ? door[1] - door[0] : 0,
     shadow: shadow(L, W, zF, zR, track), sheet: decals(m, BRANDS[m.brand], livery, cab),
     halfW: W / 2 - 0.02, halfL: L / 2, height: H, zF, zR, r, track,

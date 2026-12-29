@@ -271,8 +271,8 @@ export function underbody(soup, corners, { lower, m, zF, zR, L, r, trackX, lite 
 }
 
 // The bits of the cabin that show once the doors are off or the glass is gone.
-export function cockpit(soup, { pilotless, seatX, seatZ, wheelAt, floorY, dashZ, dashY, mirrorZ, H, lite }) {
-  const { box, rod, ring } = tools(soup, lite);
+export function cockpit(soup, { helm, pilotless, seatX, seatZ, wheelAt, floorY, dashZ, dashY, mirrorZ, H, lite }) {
+  const { box, rod, ring } = tools(soup, lite), turns = tools(helm, lite);
   if (pilotless) {                                        // nothing to hold: a rest between the seats and that is all
     box(0.3, 0.3, 0.75, LOOK.plastic, 0, floorY + 0.15, seatZ);
     box(0.24, 0.05, 0.5, LOOK.leather, 0, floorY + 0.32, seatZ - 0.05);
@@ -290,9 +290,9 @@ export function cockpit(soup, { pilotless, seatX, seatZ, wheelAt, floorY, dashZ,
   rod([wx, wy, wz], [wx, dashY - 0.05, dashZ - 0.02], 0.028, LOOK.plastic);
   for (const a of [Math.PI * 0.95, Math.PI * 0.05, -Math.PI / 2]) {
     const x = Math.cos(a) * 0.155, u = Math.sin(a) * 0.155;
-    rod([wx, wy, wz], [wx + x, wy + u * Math.cos(0.35), wz - u * Math.sin(0.35)], 0.017, LOOK.leather);
+    turns.rod([wx, wy, wz], [wx + x, wy + u * Math.cos(0.35), wz - u * Math.sin(0.35)], 0.017, LOOK.leather);
   }
-  rod([wx, wy, wz - 0.022], [wx, wy, wz + 0.012], 0.055, LOOK.plastic);
+  turns.rod([wx, wy, wz - 0.022], [wx, wy, wz + 0.012], 0.055, LOOK.plastic);
   // dials, vents and the glove box
   for (const d of [-0.075, 0.075]) ring(0.042, 0.006, LOOK.chrome, wx + d, dashY + 0.035, dashZ - 0.215);
   for (const x of [-0.52, -0.1, 0.1, 0.52]) box(0.1, 0.035, 0.012, LOOK.chrome, x * seatX * 2, dashY - 0.035, dashZ - 0.214);

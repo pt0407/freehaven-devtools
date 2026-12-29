@@ -2,7 +2,7 @@
 // and glass with a room behind it. One draw each, however many buildings: what
 // makes one house blue and the next one white is a row in a small table.
 import * as THREE from 'three';
-import { solidMaterial, glassMaterial } from '../bldgen/materials.js';
+import { solidMaterial, glassMaterial, AWAKE } from '../bldgen/materials.js';
 
 export const MOST = 6000;                // buildings and parts drawn at once
 export const dyes = new THREE.DataTexture(new Uint8Array(4 * MOST * 4).fill(255), 4, MOST);
@@ -20,7 +20,7 @@ export function homeMaterial(night) {
   m.onBeforeCompile = (shader) => {
     base(shader);
     shader.uniforms.dyes = { value: dyes };
-    shader.uniforms.night = night;
+    shader.uniforms.night = night; shader.uniforms.awake = AWAKE;
     shader.vertexShader = shader.vertexShader
       .replace('#include <common>', '#include <common>\nuniform sampler2D dyes;\nattribute vec4 bake;\nvarying vec4 vBake;\nvarying vec3 vDye;\nvarying float vRole;\nvarying vec3 vSpot2;')
       .replace('vLayer = color.a * 255.0;', `float told = floor(color.a * 255.0 + 0.5);
@@ -33,7 +33,7 @@ vBake = bake; vRole = floor(told / 32.0); vLayer = told - vRole * 32.0; vDye = v
 }
 #endif`);
     shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', '#include <common>\nuniform float night;\nvarying vec4 vBake;\nvarying vec3 vDye;\nvarying float vRole;\nvarying vec3 vSpot2;\nfloat vMuck;')
+      .replace('#include <common>', '#include <common>\nuniform float night;\nuniform vec4 awake;\nvarying vec4 vBake;\nvarying vec3 vDye;\nvarying float vRole;\nvarying vec3 vSpot2;\nfloat vMuck;')
       .replace('int wall = int(', 'diffuseColor.rgb *= vDye;\nint wall = int(')
       // rain runs down it and dirt gathers low, in corners and under ledges; edges wear pale
       .replace('vec3 mortar = ', `float streak = texture(paintMap, vec3(vWall.x * 0.37 + vSpot2.x * 0.11, vWall.y * 0.07 + vSpot2.z * 0.13, 5.0)).g * 1.99;
@@ -47,8 +47,8 @@ vec3 mortar = `)
 if (vRole > 4.5) {
   // a window too far off for its room to be drawn: lit in some houses, dark in others
   vec3 cell = floor(vSpot2 / vec3(2.1, 2.7, 2.1) + 0.31);
-  float on = step(0.52, fract(sin(dot(cell, vec3(41.3, 289.1, 97.7))) * 43758.5453));
-  totalEmissiveRadiance += night * on * vec3(1.0, 0.6, 0.28) * 1.1;
+  float lot = fract(sin(dot(cell, vec3(41.3, 289.1, 97.7))) * 43758.5453), on = step(lot, awake.x) * (0.4 + 0.7 * fract(lot * 57.0));
+  totalEmissiveRadiance += night * on * vec3(1.0, 0.6, 0.28);
 }`)
       .replace('#include <aomap_fragment>', `#include <aomap_fragment>
 { float ao = vBake.r; reflectedLight.indirectDiffuse *= ao; reflectedLight.indirectSpecular *= ao * ao; reflectedLight.directDiffuse *= mix(0.62, 1.0, ao); }
@@ -59,7 +59,7 @@ if (vRole > 3.5 && vRole < 4.5) {
   reflectedLight.indirectDiffuse += diffuseColor.rgb * (vec3(0.16, 0.14, 0.11) + night * vec3(0.17, 0.115, 0.065));
 }`);
   };
-  m.customProgramCacheKey = () => 'home-solid';
+  m.customProgramCacheKey = () => 'home-solid-2';
   return m;
 }
 
@@ -81,7 +81,7 @@ vFace = normalize(mat3(stood) * normal);
 vKind.x += floor(getIndirectIndex(gl_DrawID) * 37.0);
 #endif`);
   };
-  m.customProgramCacheKey = () => 'home-glass';
+  m.customProgramCacheKey = () => 'home-glass-2';
   return m;
 }
 

@@ -40,6 +40,7 @@ follow(join(web, 'src', 'bldgen', 'places.json'));
 for (const n of readdirSync(join(three, 'examples', 'jsm', 'libs', 'basis'))) if (/\.(js|wasm)$/.test(n)) add(`/vendor/three/examples/jsm/libs/basis/${n}`, join(three, 'examples', 'jsm', 'libs', 'basis', n));
 add('/vendor/jolt/jolt-physics.wasm-compat.js', join(web, 'node_modules', 'jolt-physics', 'dist', 'jolt-physics.wasm-compat.js'));
 add('/recipes/buildings.json', join(web, 'recipes', 'buildings.json'));
+for (const d of ['light', 'drive']) add(`/src/${d}/LICENSE.txt`, join(web, 'src', d, 'LICENSE.txt'));
 
 // ---- the map: New York City's own squares, and the country round it ----
 const real = json('data/giga/real.json'), have = json('data/state/index.json').tiles.map((l) => new Set(l.map((t) => t.join('_'))));
@@ -99,7 +100,7 @@ put('/CREDITS.md', credits);
 put('/README.md', `# Freehaven\n\nAn open world game in the browser, made with three.js. [Play it](https://pt0407.github.io${BASE}/).\n\nThis is the built copy that the site serves. Who made what: [CREDITS.md](CREDITS.md).\n`);
 put('/credits.html', `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Freehaven: credits</title><style>body{background:#14161a;color:#d8dbe0;font:15px/1.55 system-ui;max-width:760px;margin:40px auto;padding:0 20px}pre{white-space:pre-wrap;font:inherit}a{color:#ffce3d}</style><a href="${BASE}/">Back to the game</a><pre>${credits.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/https?:\/\/[^\s)]+/g, '<a href="$&">$&</a>')}</pre>`);
 const page = moved(text(join(web, 'index.html')));
-if (!page.includes('Microsoft Rocketbox (MIT).</div>')) throw new Error('the page has changed: credits');
-put('/index.html', page.replace('Microsoft Rocketbox (MIT).</div>', `Microsoft Rocketbox (MIT). <a href="${BASE}/credits.html" style="color:inherit">All credits</a></div>`));
+if (!page.includes('Rami Maalouf (MIT).</div>')) throw new Error('the page has changed: credits');
+put('/index.html', page.replace('Rami Maalouf (MIT).</div>', `Rami Maalouf (MIT). <a href="${BASE}/credits.html" style="color:inherit">All credits</a></div>`));
 put('/.nojekyll', '');
 console.log(`${out.size + 5} files, ${(bytes / 1048576).toFixed(0)} MB, largest ${(most / 1048576).toFixed(1)} MB, code files ${code.size}, in ${to}`);

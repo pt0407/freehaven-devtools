@@ -5,7 +5,7 @@ description: Build, scale or optimise the three.js GTA-style open world in web/ 
 
 # GTA-style open world in three.js
 
-Current as of 2026-12-24. Latest three.js is **r188** (21 Dec 2026); `web/` is on **0.187.0**.
+Current as of 2026-12-29. Latest three.js is **r188** (21 Dec 2026); `web/` is on **0.187.0**.
 Upgrading downloads a package, so ask first.
 
 - Architecture and how to grow it: [references/architecture.md](references/architecture.md)
@@ -30,7 +30,14 @@ Upgrading downloads a package, so ask first.
 | `physics.js`, `ragdoll.js`, `injuries.js` | Jolt world; active ragdoll, two-bone reach, get-up; hp, bleeding, limp |
 | `guns.js` | spread, recoil, muzzle and shells, crosshair, soft lock, other people's pistols |
 | `story.js`, `pickups.js` | Chapter One missions and dialogue; pickups, the shop, street trouble |
-| `look.js` | time of day, lamp and headlight pools, the Ultra post passes |
+| `look.js`, `sky.js` | time of day, weather, and what each picture is drawn with |
+| `light/`, `near.js` | the picture added up over frames, sky and clouds, exact places far from zero: see "Light and picture" in architecture.md |
+| `shade.js`, `field.js`, `roomlight.js` | one layer of light over every material; lamps and height seen from above; light indoors |
+| `drive/chassis.js` | how every car drives, player and AI |
+| `prison/`, `ops.js`, `booking.js` | prison maker and escapes; time inside; arrest, charges, bail |
+| `crossfire.js`, `bullets.js` | shots that hit bystanders; holes in cars and walls, windscreens |
+| `parkour.js` | vaulting, climbing, sliding |
+| `work/`, `acts/` | jobs played by hand; people using objects with their hands |
 | `boarding.js`, `occupants.js`, `damage.js` | getting in and out; riders; dents and debris |
 
 ## Rules
@@ -63,8 +70,12 @@ Upgrading downloads a package, so ask first.
 
 - Bone edits made after `mixer.update` stick if the clip's value does not change: set from a saved
   pose, never add to it (fingers).
-- `SkinnedMesh.bindMatrixInverse` is overwritten every frame with the mesh's current place. To get
-  bone positions in the modelled mesh, invert `bindMatrix` yourself.
+- `SkinnedMesh.bindMatrixInverse` is overwritten every frame with the mesh's current place, measured
+  from the spot in `near.js`. To get bone positions in the modelled mesh, invert `bindMatrix` yourself.
+- Anything that moves by itself needs a box in `#movers()` (`look.js`), or it leaves a ghost behind it.
+- In `light/picture.js`, `w` is one over the distance, not the distance.
+- The pages that show one thing by itself run without `shade.js`. A shader that uses something of its
+  must also work without it (`#ifndef SH_BEHIND` in `glimpse/index.js`): open `/workbench` after a change.
 - Jolt comes from `/vendor/jolt/` (allowlisted `jolt-physics/dist` only); a change to `server.mjs`
   needs the preview server restarted.
 - A removed skinned person must `skeleton.dispose()` or its bone texture stays on the card.

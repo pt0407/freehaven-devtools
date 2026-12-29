@@ -114,7 +114,7 @@ export class Clay {
 
   // printing laid on a wall: a piece of a cone between two heights
   label(uv, r0, r1, y0, y1, middle, wide, more) {
-    const n = 14, pos = [], uvs = [], index = [];
+    const n = Math.max(14, Math.round(wide * 7)), pos = [], uvs = [], index = [];
     for (let i = 0; i <= n; i++) for (const k of [0, 1]) {
       const a = middle + (i / n - 0.5) * wide, r = k ? r1 : r0;
       pos.push(Math.sin(a) * r, k ? y1 : y0, Math.cos(a) * r);

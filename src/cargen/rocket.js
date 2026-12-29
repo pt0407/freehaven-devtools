@@ -22,7 +22,7 @@ function nozzle(soup, { p, d, r }, far, lite) {
   soup.add(new THREE.CircleGeometry(r * 0.42, n).rotateX(-Math.PI / 2).translate(0, -r * 1.45, 0), LOOK.well, p, turn);
 }
 
-export function rocketGear({ m, shape, soup, out, extras, extra, box, both, patch, far, lite, front, back, seat, cabin }) {
+export function rocketGear({ m, shape, helm, soup, out, extras, extra, box, both, patch, far, lite, front, back, seat, cabin }) {
   const { W, z, zF, zR, Ra, lower, upper } = shape;
   const jets = [];
   both((s) => {
@@ -90,10 +90,10 @@ export function rocketGear({ m, shape, soup, out, extras, extra, box, both, patc
     if (m.yoke) {
       const [wx, wy, wz] = seat.wheel;
       for (const s of [-1, 1]) {
-        box(soup, 0.034, 0.13, 0.036, LOOK.leather, wx + s * 0.165, wy + 0.012, wz, 0.014, [-0.35, 0, -s * 0.12]);
-        box(soup, 0.13, 0.036, 0.03, LOOK.leather, wx + s * 0.1, wy - 0.055, wz + 0.02, 0.012, [-0.35, 0, s * 0.2]);
+        box(helm, 0.034, 0.13, 0.036, LOOK.leather, wx + s * 0.165, wy + 0.012, wz, 0.014, [-0.35, 0, -s * 0.12]);
+        box(helm, 0.13, 0.036, 0.03, LOOK.leather, wx + s * 0.1, wy - 0.055, wz + 0.02, 0.012, [-0.35, 0, s * 0.2]);
       }
-      box(soup, 0.12, 0.075, 0.032, LOOK.gloss, wx, wy - 0.028, wz + 0.01, 0.012, [-0.35, 0, 0]);
+      box(helm, 0.12, 0.075, 0.032, LOOK.gloss, wx, wy - 0.028, wz + 0.01, 0.012, [-0.35, 0, 0]);
     }
   }
 

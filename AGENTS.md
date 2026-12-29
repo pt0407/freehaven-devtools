@@ -98,6 +98,24 @@ One file per type, exporting `function* name(k)`. `k` is the `Kit` in `kit.js`: 
 
 `rooms.js` holds `ROOMS`, furnished with the forge's objects. They are drawn once and seen through glass as pictures with depth.
 
+## Jobs (`src/work/`, page `/bench?job=id`)
+
+A job in `jobs/` is `{ id, title, room, pay, folk, play }`. `play(b)` is a generator that runs on the `Bench` in `bench.js`, with the mouse as his right hand. Read `jobs/cook.js` first. Objects are in the `kit-*.js` files, rooms in `rooms.js`, and `index.js` lists what is finished. `bench.robot({ slice: 36, most: 900 })` in the console plays a whole shift: call it until `over` is true.
+
+`desk.js`, `paper.js`, `cases.js`, `kit-office.js` and `truss.js` are for office jobs. `jobs/analyst.js` and `jobs/lawyer.js` have never been run.
+
+## Prisons (`src/prison/`, page `/prison?tier=0..4&seed=n`)
+
+`prison(tier, seed)` in `plan.js` returns a plan, and `buildMap` in `src/maps.js` makes it. `TIERS` says what each level has, `ROUTES` the ways out. Check several numbers of each level after a change: buildings turn, mirror and trade places. The game was played through all six ways out; the page only shows the building.
+
+## Driving (`src/drive/chassis.js`)
+
+`fit(drive, feel, body)` makes a car from its figures in `cargen/brands.js` and its class in `FEEL` (`cars.js`). `chassis.step(dt, { steer, pedal, hand }, road)` moves it. Run `node testkit/drive.mjs` after a change: every car should reach its catalogue speed. The player and nearby traffic share this model.
+
+## Lighting (`src/light/`, `shade.js`, `sky.js`, `look.js`)
+
+It can only be seen in the game itself. Before changing it, read "Light and picture" in `docs/architecture.md`. Keep `LICENSE.txt` in `src/light/` and `src/drive/`: both came from open-city-streets (MIT). Take nothing else from there.
+
 ## Testing the game itself
 
 `testkit/game.js` drives a running game through `window.game`, and `node testkit/catch.mjs` keeps its pictures in `testkit/shots`. A hidden browser tab stops animation frames, so time is stepped by hand with `kit.run(seconds)`.

@@ -135,3 +135,37 @@ and bakes `data/giga/sights.json`.
 - Nothing tall may stand under a deck: ask `world.roofed(x, z, y, room)` before placing a pole, lamp or wire.
 - Walkers pass their own height to `world.floorAt(x, z, y, own)`, or they pop up onto the deck beside the player.
 - Traffic asks `world.along(x, z, fx, fz)`, which picks the deck that runs its way.
+
+## Light and picture (2026-12-29)
+
+`light/` and the driving model started as open-city-streets by Rami Maalouf (MIT). Keep the
+`LICENSE.txt` in both folders.
+
+1. `look.js` sets the hour and weather and says where everything that moves by itself stands.
+2. The scene is drawn in plain light at a share of the screen's size, a little shifted each frame.
+3. `light/picture.js` adds up about seven frames. For each sample it works out where that place was
+   one frame ago: from the camera, or from the box it lies in (`light/motion.js`).
+4. Then dark corners, glow, exposure and colour.
+
+What keeps it sharp while moving:
+
+- Boxes for cars, riders, the far crowd, and the limbs of the player and the five nearest people.
+- The past counts for little where something else stood a frame ago.
+- A distant surface that has not moved keeps its past, or thin lines on the road break into dots.
+- Rooms behind glass write how much farther off they are than the pane into alpha (1 + share).
+- 90 km from the map's zero, 32-bit places jump by about a centimetre. `near.js` and `project_vertex` in
+  `shade.js` measure from a round spot near the eye. Materials with their own vertex code must keep
+  `#include <project_vertex>`.
+
+## Driving (2026-12-29)
+
+`drive/chassis.js` has gears, weight shift, tyre grip and a handbrake. `fit()` turns a car's catalogue
+figures (`drive` in `cargen/brands.js`) and its class (`FEEL` in `cars.js`) into one. The player, police,
+loose cars and traffic within about 70 m use it; farther traffic runs on rails. `Car.follow` steers for
+a point on the lane. `node testkit/drive.mjs` in the tools repository tries every car.
+
+## Prisons (2026-12-29)
+
+`prison(tier, seed)` in `prison/plan.js` gives a plan for `buildMap` in `maps.js`. There are five levels of
+security, each with its own size, buildings, guards and one or more ways out of six (`ROUTES`). The same number is
+always the same prison. `prison/sentence.js` works out level, days and bail from what he did. See one at `/prison`.

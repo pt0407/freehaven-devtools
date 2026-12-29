@@ -82,5 +82,6 @@ export function draw(dt = 1 / 60) {
   sun.target.position.copy(controls.target); sun.position.copy(controls.target).addScaledVector(sun.userData.way, 120);
   renderer.render(scene, camera);
 }
+window.workbench = { renderer, scene, camera, draw };
 renderer.setAnimationLoop(() => draw());
 Object.assign(window, { homes, camera, controls, renderer, scene, choose, draw, night, light, THREE });

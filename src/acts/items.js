@@ -19,8 +19,13 @@ export const PRINT = {
   water: [0.502, 0.21, 0.496, 0.12], bill: [0.502, 0.34, 0.3, 0.13], card: [0.002, 0.46, 0.2, 0.126], receipt: [0.81, 0.34, 0.12, 0.3],
   pad: [0.21, 0.46, 0.18, 0.24], burger: [0.4, 0.48, 0.24, 0.24], badge: [0.65, 0.48, 0.12, 0.12], parcel: [0.002, 0.6, 0.2, 0.14], juice: [0.002, 0.75, 0.24, 0.24],
 };
+// the old sheet is a quarter of the new one; the rest is for what other kits print
+for (const id in PRINT) PRINT[id] = PRINT[id].map((v) => v / 2);
+const MORE = [];
+// `at`: x, y, wide, high in pixels of the 2048 sheet, right of or below its first quarter
+export const addPrint = (id, at, back, draw) => { PRINT[id] = at.map((v) => v / 2048); MORE.push([id, back, draw]); };
 function print() {
-  const S = 1024, c = document.createElement('canvas');
+  const S = 2048, c = document.createElement('canvas');
   c.width = c.height = S;
   const g = c.getContext('2d');
   g.fillStyle = '#fff'; g.fillRect(0, 0, S, S);
@@ -47,6 +52,7 @@ function print() {
   on('badge', '#1a1c22', (w, h) => { g.fillStyle = '#d8b548'; g.beginPath(); for (let i = 0; i < 16; i++) { const a = i / 16 * TAU, r = i % 2 ? w * 0.34 : w * 0.46; g.lineTo(w / 2 + Math.sin(a) * r, h / 2 + Math.cos(a) * r); } g.fill(); say('FHPD', w / 2, h / 2, 24, '#1a2c50', '800 {}px Arial'); });
   on('parcel', '#fff', (w, h) => { say('BRAID BOOKS', w / 2, 22, 20, '#222', '800 {}px Arial'); g.fillStyle = '#222'; for (let i = 0; i < 40; i++) g.fillRect(18 + i * 4.2, 74, (i * 7) % 3 + 1, 46); for (let i = 0; i < 3; i++) g.fillRect(18, 40 + i * 10, 90 - i * 18, 4); });
   on('juice', '#ff9a1f', (w, h) => { for (const x of [0.25, 0.75]) { g.fillStyle = '#ffd37a'; g.beginPath(); g.arc(w * x, h * 0.62, 40, 0, TAU); g.fill(); g.strokeStyle = '#ff9a1f'; g.lineWidth = 4; for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(w * x - Math.cos(i * TAU / 8) * 40, h * 0.62 - Math.sin(i * TAU / 8) * 40); g.lineTo(w * x + Math.cos(i * TAU / 8) * 40, h * 0.62 + Math.sin(i * TAU / 8) * 40); g.stroke(); } say('ORCHARD', w * x, h * 0.24, 24, '#fff', '900 {}px Arial', w * 0.44); } });
+  for (const [id, back, draw] of MORE) on(id, back, (w, h) => draw(g, w, h, say));
   const texture = new THREE.CanvasTexture(c);
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.anisotropy = 8;

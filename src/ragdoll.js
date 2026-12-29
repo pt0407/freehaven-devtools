@@ -385,7 +385,7 @@ export class Ragdoll {
       fastest = Math.max(fastest, v1.length());
       // never let one fall through the street
       physics.read(thing, v2);
-      const floor = physics.world.floorAt(v2.x, v2.z);
+      const floor = physics.world.floorAt(v2.x, v2.z, physics.world.lofty ? v2.y + 0.35 : null);
       if (v2.y < floor - 0.25) { v2.y = floor + thing.radius; physics.setPosition(thing, v2); }
     }
     // bleed off the jitter that would otherwise keep a resting body twitching

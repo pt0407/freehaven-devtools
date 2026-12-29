@@ -6,7 +6,7 @@ import { dirname, extname, join, normalize, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = dirname(fileURLToPath(import.meta.url)), PORT = Number(process.env.PORT || 5180);
-const PAGES = ['studio', 'showroom', 'sights', 'workbench', 'forge', 'glimpse'];
+const PAGES = ['studio', 'showroom', 'sights', 'workbench', 'forge', 'glimpse', 'bench', 'prison'];
 const FOLDERS = [['/vendor/three/', join(root, 'node_modules', 'three')], ['/vendor/jolt/', join(root, 'node_modules', 'jolt-physics', 'dist')],
   ...['src', 'assets', 'recipes', 'data', 'giga', 'testkit'].map((d) => [`/${d}/`, join(root, d)])];
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.wasm': 'application/wasm', '.glb': 'model/gltf-binary', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp' };

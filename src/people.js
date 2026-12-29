@@ -1,5 +1,6 @@
 // The scanned people (Microsoft Rocketbox) with their motion capture, and the
 // crowd that walks the sidewalks, runs, fights and falls.
+import { casual, dress } from './wardrobe.js';
 import { Face } from './acts/face.js';
 import * as THREE from 'three';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
@@ -259,7 +260,11 @@ export class Cast {
   }
 
   make(name = anyone(), tint = null) {
-    return new Person(this.templates[name] || this.templates[NAMES[0]], tint, name);
+    // a word for a tint is an outfit: wardrobe.js
+    const worn = typeof tint === 'string', person = new Person(this.templates[name] || this.templates[NAMES[0]], worn ? null : tint, name);
+    if (worn) { person.tint = tint; dress(person, tint); }
+    else if (!tint && name !== HERO && person.role === 'civilian') casual(person);
+    return person;
   }
 
   hero() {
